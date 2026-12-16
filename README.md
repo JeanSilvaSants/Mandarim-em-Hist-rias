@@ -6,10 +6,14 @@ Aprenda mandarim simplificado (简体中文) através de histórias originais, c
 
 - Cadastro rápido: nome, meta diária e preferência de pinyin.
 - Início com sequência de dias, XP, meta diária e progresso da jornada.
-- Trilha "Temporada 1 · Xangai": 3 episódios com 2 lições cada.
+- Trilha "Temporada 1 · Xangai": 6 episódios com 2 lições cada (o 7º aparece como "em breve").
   - O primeiro encontro (A1)
   - Planos para o jantar (A1)
   - O novo emprego (A2)
+  - A mensagem inesperada (A2)
+  - O segredo revelado (A2)
+  - Perdida em Xangai (A2)
+  - Uma noite no hotel (em breve)
 - Ciclo de cada lição: Assista → Compreenda → Descubra → Pratique → Fale → Revise.
 - Diálogos em caracteres simplificados, pinyin opcional e tradução em português, com cores por tom.
 - Exercícios: escolha, montar frases, ligar pares e escuta. Cada lição dá 5 corações.

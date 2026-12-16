@@ -95,7 +95,7 @@ h2.sec{font-size:24px;margin:0 0 14px}
 .story.lock .art svg{filter:grayscale(.7) blur(1.5px);opacity:.75}
 .lessons{padding:8px 18px 18px;display:grid;gap:10px}
 .les{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px;border-radius:16px;background:var(--soft);min-height:64px}
-.les .dot{width:44px;height:44px}
+.les .dot{width:44px;height:44px;display:grid}
 .les b{display:block;font-size:16.5px}.les span{display:block;font-size:13.5px;color:var(--mute)}
 .les .zh{font-size:14px;color:var(--mute)}
 .les[disabled]{opacity:.55;cursor:default}
@@ -291,7 +291,7 @@ const G={
 '喜欢':['xǐ huan','gostar'],'饺子':['jiǎo zi','jiaozi (pastel cozido)'],'你们':['nǐ men','vocês'],'要':['yào','querer, pedir'],
 '两':['liǎng','dois'],'盘':['pán','prato (classificador)'],'碗':['wǎn','tigela (classificador)'],'个':['gè','classificador geral'],
 '不好意思':['bù hǎo yì si','desculpe'],'今天':['jīn tiān','hoje'],'没有':['méi yǒu','não ter, não haver'],'有':['yǒu','ter, haver'],
-'那':['nà','então'],'面条':['miàn tiáo','macarrão'],'牛肉':['niú ròu','carne bovina'],'面':['miàn','macarrão'],'好吃':['hǎo chī','gostoso'],
+'那':['nà','então; aquele'],'面条':['miàn tiáo','macarrão'],'牛肉':['niú ròu','carne bovina'],'面':['miàn','macarrão'],'好吃':['hǎo chī','gostoso'],
 '太':['tài','muito, demais'],'了':['le','partícula de mudança'],'服务员':['fú wù yuán','garçom'],'欢迎':['huān yíng','bem-vindo(a)'],
 '新':['xīn','novo'],'同事':['tóng shì','colega de trabalho'],'对':['duì','certo, isso'],'第一':['dì yī','primeiro'],'天':['tiān','dia'],
 '上班':['shàng bān','entrar no trabalho'],'每天':['měi tiān','todo dia'],'几':['jǐ','quantos? (pergunta)'],'点':['diǎn','hora (em ponto)'],
@@ -301,10 +301,29 @@ const G={
 '明天':['míng tiān','amanhã'],'上午':['shàng wǔ','manhã'],'会议':['huì yì','reunião'],'请':['qǐng','por favor'],'准备':['zhǔn bèi','preparar'],
 '一下':['yí xià','rapidinho'],'资料':['zī liào','materiais, documentos'],'的':['de','partícula'],'开会':['kāi huì','fazer reunião'],
 '可以':['kě yǐ','poder'],'先':['xiān','primeiro, antes'],'没问题':['méi wèn tí','sem problema'],'马上':['mǎ shàng','imediatamente'],
+'在':['zài','estar em; estar (fazendo)'],'哪儿':['nǎr','onde'],'公司':['gōng sī','empresa'],'怎么了':['zěn me le','o que houve?'],'忘':['wàng','esquecer'],
+'生日':['shēng rì','aniversário'],'对不起':['duì bu qǐ','desculpa'],'真':['zhēn','de verdade'],'能':['néng','conseguir, poder'],'来':['lái','vir'],
+'半':['bàn','meio, metade'],'小时':['xiǎo shí','hora (duração)'],'以后':['yǐ hòu','depois, daqui a'],'到':['dào','chegar'],'怎么':['zěn me','como?'],
+'紧张':['jǐn zhāng','nervoso(a)'],'看':['kàn','olhar, ver'],'这':['zhè','este, isto'],'条':['tiáo','classificador (mensagens)'],'消息':['xiāo xi','mensagem, notícia'],
+'知道':['zhī dao','saber'],'秘密':['mì mì','segredo'],'谁':['shéi','quem?'],'发':['fā','enviar'],'号码':['hào mǎ','número (de telefone)'],
+'奇怪':['qí guài','estranho'],'怕':['pà','ter medo'],'想':['xiǎng','querer; pensar'],'办法':['bàn fǎ','jeito, solução'],'昨天':['zuó tiān','ontem'],
+'晚上':['wǎn shang','noite'],'睡':['shuì','dormir'],'得':['de','partícula de grau'],'一直':['yì zhí','o tempo todo; direto'],'跟':['gēn','com, para (alguém)'],
+'过':['guo','partícula de experiência'],'可能':['kě néng','talvez, pode ser'],'朋友':['péng you','amigo(a)'],'他':['tā','ele'],'她':['tā','ela'],
+'喂':['wéi','alô'],'妹妹':['mèi mei','irmã mais nova'],'看见':['kàn jiàn','ver, avistar'],'买':['mǎi','comprar'],'礼物':['lǐ wù','presente'],
+'原来':['yuán lái','então era isso; na verdade'],'这样':['zhè yàng','assim, desse jeito'],'以为':['yǐ wéi','achar (por engano)'],'坏人':['huài rén','pessoa má'],
+'所以':['suǒ yǐ','por isso, então'],'给':['gěi','para (alguém)'],'请问':['qǐng wèn','com licença, posso perguntar'],'地铁站':['dì tiě zhàn','estação de metrô'],
+'往':['wǎng','em direção a'],'前':['qián','frente'],'走':['zǒu','andar, ir a pé'],'然后':['rán hòu','depois, em seguida'],'左':['zuǒ','esquerda'],'右':['yòu','direita'],
+'拐':['guǎi','virar'],'远':['yuǎn','longe'],'分钟':['fēn zhōng','minuto'],'谢谢':['xiè xie','obrigado(a)'],'不客气':['bú kè qi','de nada'],
+'外滩':['Wài tān','o Bund (beira-rio de Xangai)'],'坐':['zuò','pegar (transporte); sentar'],'号':['hào','número'],'线':['xiàn','linha'],'站':['zhàn','estação, parada'],
+'一':['yī','um'],'二':['èr','dois'],'三':['sān','três'],'四':['sì','quatro'],'五':['wǔ','cinco'],'张':['zhāng','classificador (papéis, bilhetes)'],
+'票':['piào','bilhete'],'多少':['duō shao','quanto(s)?'],'钱':['qián','dinheiro'],'块':['kuài','yuan (na fala)'],'用':['yòng','usar'],'手机':['shǒu jī','celular'],
+'付':['fù','pagar'],'没':['méi','não (ter)'],'电':['diàn','bateria, eletricidade'],'现金':['xiàn jīn','dinheiro vivo'],'下':['xià','próximo; descer'],
+'班':['bān','classificador (trens, ônibus)'],'车':['chē','veículo, trem'],'路人':['lù rén','passante'],'工作人员':['gōng zuò rén yuán','funcionário(a)'],
 '安娜':['Ānnà','Ana (nome)',1],'王磊':['Wáng Lěi','Wang Lei (nome)',1],'陈静':['Chén Jìng','Chen Jing (nome)',1],'张经理':['Zhāng jīnglǐ','gerente Zhang',1]
 };
 const PUN={'！':'!','？':'?','。':'.','，':',','……':'…'};
-const CAST={'安娜':'#d8362a','王磊':'#1d6fd1','陈静':'#0d7666','张经理':'#6b4bb0','服务员':'#b8721a'};
+const NAMES={'服务员':'Garçom','路人':'Passante','工作人员':'Funcionária'};
+const CAST={'路人':'#5b6b73','工作人员':'#0e6fa0','安娜':'#d8362a','王磊':'#1d6fd1','陈静':'#0d7666','张经理':'#6b4bb0','服务员':'#b8721a'};
 
 // Modelo pronto para crescer: cada história tem um "mode" (inspired | breakdown | real) e "media" opcional.
 const STORIES=[
@@ -386,7 +405,85 @@ const STORIES=[
       {k:'choose',p:'Complete: "Você pode perguntar primeiro."',q:'你 ＿ 先 问问 陈静 。',o:['可以','请','别'],a:0}],
   speak:[1,5]}
 ]},
-{id:'s4',n:4,mode:'inspired',lvl:'Iniciante · A2',t:'A mensagem inesperada',zh:'意外的消息',d:'Mensagens, emoções e perguntas.',soon:true,lessons:[]}
+{id:'s4',n:4,mode:'inspired',lvl:'Iniciante · A2',t:'A mensagem inesperada',zh:'意外的消息',d:'Mensagens, desculpas, emoções e perguntas.',lessons:[
+ {id:'s4l1',t:'Onde você está?',zh:'你在哪儿？',
+  ctx:'Quinta-feira, 19h. Ana ainda está no escritório terminando um relatório quando o celular vibra. É o Wang Lei.',
+  lines:[['王磊','安娜 ， 你 在 哪儿 ？','Ana, onde você está?'],['安娜','我 在 公司 。 怎么了 ？','Estou na empresa. O que houve?'],['王磊','你 忘 了 吗 ？ 今天 是 我 的 生日 ！','Você esqueceu? Hoje é meu aniversário!'],['安娜','啊 ！ 对不起 ！ 我 真 的 忘 了 。','Ah! Desculpa! Eu esqueci mesmo.'],['王磊','没关系 。 你 现在 能 来 吗 ？','Tudo bem. Você consegue vir agora?'],['安娜','能 ！ 我 半 个 小时 以后 到 。','Consigo! Chego daqui a meia hora.']],
+  vocab:['在','哪儿','公司','怎么了','忘','生日','对不起','能','来','半','小时','以后'],
+  gram:{t:'在 + lugar e o 了 do passado',b:'在 indica onde alguém está: 我在公司 = "estou na empresa". Para perguntar, use 在哪儿？ ("onde?"). 了 depois do verbo mostra que algo já aconteceu: 我忘了 = "esqueci".',ex:[['你 在 哪儿 ？','Onde você está?'],['我 真 的 忘 了 。','Eu esqueci mesmo.']]},
+  und:[{q:'Onde Ana está quando recebe a mensagem?',o:['Na empresa','Em casa','No restaurante'],a:0},{q:'Por que Wang Lei escreve para ela?',o:['Hoje é o aniversário dele','Ele está com fome','Ele perdeu o celular'],a:0}],
+  ex:[{k:'choose',p:'Wang Lei quer saber onde você está. Responda:',q:'你 在 哪儿 ？',o:['我 在 公司 。','我 是 巴西 人 。','我 叫 安娜 。'],a:0},
+      {k:'order',p:'Chego daqui a meia hora.',a:'我 半 个 小时 以后 到 。',x:['在']},
+      {k:'match',w:['生日','对不起','公司','忘']},
+      {k:'listen',s:'你 现在 能 来 吗 ？',o:['Você consegue vir agora?','Onde você está agora?','Você esqueceu?'],a:0},
+      {k:'choose',p:'Como pedir desculpas?',o:['对不起 ！','没关系 ！','欢迎 ！'],a:0}],
+  speak:[0,3]},
+ {id:'s4l2',t:'Um número desconhecido',zh:'奇怪的号码',
+  ctx:'Na festa de Wang Lei, todos cantam e riem. Ana encontra Chen Jing, que também foi convidada. Então o celular vibra de novo: um número que ela não conhece.',
+  lines:[['陈静','安娜 ， 你 怎么了 ？ 你 不 高兴 吗 ？','Ana, o que você tem? Não está contente?'],['安娜','我 有点儿 紧张 。 你 看 这 条 消息 。','Estou um pouco nervosa. Olha esta mensagem.'],['陈静','我 知道 你 的 秘密 …… 谁 发 的 ？','"Eu sei o seu segredo"… Quem mandou isso?'],['安娜','我 不 知道 ！ 这 个 号码 很 奇怪 。','Não sei! Esse número é muito estranho.'],['陈静','别 怕 。 我们 明天 一起 想 办法 。','Não tenha medo. Amanhã a gente pensa num jeito juntas.']],
+  vocab:['紧张','看','这','条','消息','知道','秘密','谁','发','号码','奇怪','怕'],
+  gram:{t:'Perguntas com 谁 e 怎么了',b:'谁 significa "quem" e fica no lugar da pessoa que você quer descobrir: 谁发的？ = "quem mandou?". 怎么了？ pergunta "o que houve?" ou "o que você tem?". Com emoções, 有点儿 + adjetivo suaviza: 有点儿紧张 = "um pouco nervosa".',ex:[['谁 发 的 ？','Quem mandou?'],['你 怎么了 ？','O que você tem?']]},
+  und:[{q:'Como Ana se sente?',o:['Um pouco nervosa','Muito feliz','Com sono'],a:0},{q:'O que diz a mensagem?',o:['Eu sei o seu segredo','Feliz aniversário','Onde você está?'],a:0}],
+  ex:[{k:'choose',p:'Ana está nervosa. O que ela responde?',q:'你 怎么了 ？',o:['我 有点儿 紧张 。','我 是 中国 人 。','太 好 了 ！'],a:0},
+      {k:'order',p:'Eu sei o seu segredo.',a:'我 知道 你 的 秘密 。',x:['谁']},
+      {k:'match',w:['消息','秘密','奇怪','怕']},
+      {k:'listen',s:'谁 发 的 ？',o:['Quem mandou?','O que houve?','Não tenha medo.'],a:0},
+      {k:'choose',p:'Como dizer "Não tenha medo"?',o:['别 怕 。','不 怕 吗 ？','我 怕 。'],a:0}],
+  speak:[1,4]}
+]},
+{id:'s5',n:5,mode:'inspired',lvl:'Iniciante · A2',t:'O segredo revelado',zh:'秘密',d:'Mistério, hipóteses e o que aconteceu antes.',lessons:[
+ {id:'s5l1',t:'Quem mandou?',zh:'谁发的？',
+  ctx:'Sexta-feira de manhã, no escritório. Ana quase não dormiu. Chen Jing chega com dois cafés e começa a investigar.',
+  lines:[['陈静','你 昨天 晚上 睡 得 好 吗 ？','Você dormiu bem ontem à noite?'],['安娜','不 好 。 我 一直 在 想 那 条 消息 。','Não. Fiquei o tempo todo pensando naquela mensagem.'],['陈静','你 跟 谁 说 过 你 的 秘密 ？','Para quem você já contou o seu segredo?'],['安娜','只 跟 王磊 说 过 。','Só contei para o Wang Lei.'],['陈静','那 可能 是 他 发 的 ！','Então pode ter sido ele que mandou!'],['安娜','不 可能 ！ 他 是 我 的 好 朋友 。','Impossível! Ele é meu bom amigo.']],
+  vocab:['昨天','晚上','睡','一直','想','跟','过','可能','他','朋友'],
+  gram:{t:'Experiências com 过 e hipóteses com 可能',b:'过 depois do verbo indica que algo já aconteceu alguma vez: 说过 = "já contei". 跟 + pessoa = "com" ou "para" alguém. 可能 apresenta uma hipótese ("pode ser que…"), e 不可能 quer dizer "impossível".',ex:[['你 跟 谁 说 过 ？','Para quem você já contou?'],['可能 是 他 发 的 。','Pode ser que ele tenha mandado.']]},
+  und:[{q:'Ana dormiu bem?',o:['Não, ficou pensando na mensagem','Sim, dormiu muito bem','Ela nem foi para casa'],a:0},{q:'Quem é o suspeito de Chen Jing?',o:['Wang Lei','O gerente Zhang','O garçom'],a:0}],
+  ex:[{k:'choose',p:'Qual frase expressa uma hipótese?',o:['可能 是 他 发 的 。','是 他 发 的 吗 ？','他 不 发 。'],a:0},
+      {k:'order',p:'Só contei para o Wang Lei.',a:'只 跟 王磊 说 过 。',x:['了']},
+      {k:'match',w:['昨天','晚上','朋友','可能']},
+      {k:'listen',s:'你 昨天 晚上 睡 得 好 吗 ？',o:['Você dormiu bem ontem à noite?','Você trabalhou ontem à noite?','Você jantou ontem?'],a:0},
+      {k:'choose',p:'Ana discorda totalmente. O que ela diz?',o:['不 可能 ！','没问题 ！','好 啊 ！'],a:0}],
+  speak:[1,5]},
+ {id:'s5l2',t:'Então era isso!',zh:'原来是这样',
+  ctx:'Na hora do almoço, o celular toca. Desta vez é uma ligação, e é o Wang Lei.',
+  lines:[['王磊','喂 ， 安娜 ！ 对不起 ， 那 条 消息 是 我 妹妹 发 的 。','Alô, Ana! Desculpa, quem mandou aquela mensagem foi a minha irmã.'],['安娜','你 妹妹 ？ 她 怎么 知道 我 的 秘密 ？','Sua irmã? Como ela sabe o meu segredo?'],['王磊','她 昨天 看见 你 买 礼物 了 。','Ontem ela viu você comprando um presente.'],['安娜','原来 是 这样 ！ 我 以为 是 坏人 。','Então era isso! Achei que fosse alguém mal-intencionado.'],['王磊','所以 …… 礼物 是 给 我 的 吗 ？','Então… o presente é para mim?'],['安娜','这 是 秘密 ！ 明天 你 就 知道 了 。','Isso é segredo! Amanhã você descobre.']],
+  vocab:['喂','妹妹','她','怎么','看见','买','礼物','原来','以为','所以','给'],
+  gram:{t:'原来 e 以为: quando a verdade aparece',b:'原来 marca uma descoberta: 原来是这样！ = "então era isso!". 以为 é "achar" quando você estava enganado: você pensava uma coisa, mas não era verdade. 给 + pessoa indica para quem algo é.',ex:[['原来 是 这样 ！','Então era isso!'],['我 以为 是 坏人 。','Achei que fosse alguém mal-intencionado.']]},
+  und:[{q:'Quem mandou a mensagem misteriosa?',o:['A irmã de Wang Lei','Chen Jing','O gerente Zhang'],a:0},{q:'Qual era o segredo de Ana?',o:['Ela comprou um presente para Wang Lei','Ela vai voltar para o Brasil','Ela vai mudar de emprego'],a:0}],
+  ex:[{k:'choose',p:'Ana descobre a verdade. O que ela diz?',o:['原来 是 这样 ！','你 在 哪儿 ？','我 有点儿 饿 。'],a:0},
+      {k:'order',p:'O presente é para mim?',a:'礼物 是 给 我 的 吗 ？',x:['你']},
+      {k:'match',w:['妹妹','礼物','买','以为']},
+      {k:'listen',s:'这 是 秘密 ！',o:['Isso é segredo!','Isso é um presente!','Isso é estranho!'],a:0},
+      {k:'choose',p:'O que se diz ao atender o telefone?',o:['喂 ？','再见 ！','欢迎 ！'],a:0}],
+  speak:[0,3]}
+]},
+{id:'s6',n:6,mode:'inspired',lvl:'Iniciante · A2',t:'Perdida em Xangai',zh:'迷路',d:'Direções, transporte, preços e bilhetes.',lessons:[
+ {id:'s6l1',t:'Com licença, onde fica?',zh:'地铁站在哪儿？',
+  ctx:'Sábado. Ana vai encontrar Wang Lei na beira do rio para entregar o presente, mas o celular está sem bateria e ela não sabe chegar ao metrô.',
+  lines:[['安娜','请问 ， 地铁站 在 哪儿 ？','Com licença, onde fica a estação de metrô?'],['路人','地铁站 ？ 一直 往 前 走 ， 然后 往 左 拐 。','Estação de metrô? Siga em frente e depois vire à esquerda.'],['安娜','远 不 远 ？','É longe?'],['路人','不 远 ， 走 五 分钟 就 到 了 。','Não, a pé são cinco minutos.'],['安娜','谢谢 你 ！','Obrigada!'],['路人','不客气 ！','De nada!']],
+  vocab:['请问','地铁站','往','前','走','然后','左','拐','远','分钟','谢谢','不客气'],
+  gram:{t:'Direções com 往',b:'往 + direção + verbo indica para onde ir: 往前走 = "siga em frente", 往左拐 = "vire à esquerda" (右 yòu é "direita"). 然后 liga os passos: "depois". 请问 abre uma pergunta educada, como "com licença".',ex:[['往 前 走 ， 然后 往 右 拐 。','Siga em frente e depois vire à direita.'],['请问 ， 地铁站 在 哪儿 ？','Com licença, onde fica o metrô?']]},
+  und:[{q:'O que Ana está procurando?',o:['A estação de metrô','Um hotel','A empresa'],a:0},{q:'Quanto tempo leva a pé?',o:['Cinco minutos','Meia hora','Dez minutos'],a:0}],
+  ex:[{k:'choose',p:'Qual é a forma mais educada de perguntar?',o:['请问 ， 地铁站 在 哪儿 ？','地铁站 ！','你 去 吗 ？'],a:0},
+      {k:'order',p:'Siga em frente e depois vire à esquerda.',a:'往 前 走 ， 然后 往 左 拐 。',x:['远']},
+      {k:'match',w:['远','走','谢谢','左']},
+      {k:'listen',s:'走 五 分钟 就 到 了 。',o:['A pé são cinco minutos.','Vire à esquerda.','Não é longe.'],a:0},
+      {k:'choose',p:'Alguém agradece. Como responder?',q:'谢谢 你 ！',o:['不客气 ！','对不起 ！','喂 ？'],a:0}],
+  speak:[0,1]},
+ {id:'s6l2',t:'Qual linha eu pego?',zh:'坐几号线？',
+  ctx:'Na estação, Ana vai até o atendimento. Ela precisa chegar ao Bund, à beira do rio, antes do pôr do sol.',
+  lines:[['安娜','你好 ， 我 想 去 外滩 ， 坐 几 号 线 ？','Olá, quero ir ao Bund. Que linha eu pego?'],['工作人员','坐 二 号 线 ， 坐 三 站 就 到 了 。','Pegue a linha 2. São só três estações.'],['安娜','一 张 票 多少 钱 ？','Quanto custa um bilhete?'],['工作人员','四 块 。 你 也 可以 用 手机 付 。','Quatro yuans. Você também pode pagar com o celular.'],['安娜','我 的 手机 没 电 了 …… 我 用 现金 吧 。','Meu celular está sem bateria… vou pagar em dinheiro.'],['工作人员','好 的 。 下 一 班 车 两 分钟 以后 到 。','Tudo bem. O próximo trem chega em dois minutos.']],
+  vocab:['想','坐','号','线','站','张','票','多少','钱','块','手机','现金'],
+  gram:{t:'Preços com 多少钱',b:'多少钱？ pergunta o preço. Na fala do dia a dia, a resposta usa 块 (yuan): 四块 = quatro yuans. 坐 + transporte = "pegar": 坐二号线 = "pegar a linha 2". 想 + verbo = "querer fazer algo".',ex:[['一 张 票 多少 钱 ？','Quanto custa um bilhete?'],['我 想 去 外滩 。','Quero ir ao Bund.']]},
+  und:[{q:'Que linha Ana deve pegar?',o:['Linha 2','Linha 3','Linha 4'],a:0},{q:'Como Ana paga o bilhete?',o:['Em dinheiro, porque o celular está sem bateria','Com o celular','Ela não precisa pagar'],a:0}],
+  ex:[{k:'choose',p:'Como perguntar o preço?',o:['多少 钱 ？','几 点 ？','在 哪儿 ？'],a:0},
+      {k:'order',p:'Quero ir ao Bund.',a:'我 想 去 外滩 。',x:['坐']},
+      {k:'match',w:['票','钱','手机','现金']},
+      {k:'listen',s:'下 一 班 车 两 分钟 以后 到 。',o:['O próximo trem chega em dois minutos.','O bilhete custa quatro yuans.','Pegue a linha 2.'],a:0},
+      {k:'choose',p:'Como se diz "quatro yuans"?',o:['四 块','四 点','四 号'],a:0}],
+  speak:[2,4]}
+]},
+{id:'s7',n:7,mode:'inspired',lvl:'Básico · A2',t:'Uma noite no hotel',zh:'酒店的一夜',d:'Reservas, quartos, pedidos e reclamações.',soon:true,lessons:[]}
 ];
 const LES={};STORIES.forEach(s=>s.lessons.forEach((l,i)=>{l.story=s;l.n=i+1;LES[l.id]=l}));
 const ORDER=STORIES.flatMap(s=>s.lessons.map(l=>l.id));
@@ -424,7 +521,8 @@ function tone(s){s=s.toLowerCase();for(const c of s){if('āēīōūǖ'.includes(
 const wpy=w=>{const g=G[w];return g?(g[2]?g[0]:g[0].replace(/ /g,'')):''};
 const mean=w=>G[w]?G[w][1]:'';
 function linePy(s){const t=s.split(' ');let o='';t.forEach((w,i)=>{if(PUN[w]!==undefined){o+=PUN[w];return}let p=wpy(w)||w;
-  if(w==='不'){const nx=G[t[i+1]];if(nx&&tone(nx[0].split(' ')[0])===4)p='bú'}o+=(o?' ':'')+p});
+  if(w==='不'){const nx=G[t[i+1]];if(nx&&tone(nx[0].split(' ')[0])===4)p='bú'}
+  if(w==='一'){const nx=G[t[i+1]];if(nx&&!nx[2])p=tone(nx[0].split(' ')[0])===4?'yí':'yì'}o+=(o?' ':'')+p});
   return o.replace(/(^|[.!?]\s+)(\S)/g,(m,a,b)=>a+b.toUpperCase())}
 function colHz(w){const g=G[w];if(!g||g[2])return esc(w);const syl=g[0].split(' ');let ch=[...w];
   return ch.map((c,i)=>`<span class="t${syl[i]?tone(syl[i]):5}">${c}</span>`).join('')}
@@ -488,6 +586,30 @@ function scene(k){
  <path d="M96 122h84l-6-6H102z" fill="#8f979e"/><rect x="104" y="66" width="68" height="50" rx="4" fill="#2b3238"/><rect x="108" y="70" width="60" height="42" rx="2" fill="#1e2a33"/><path d="M114 80h30M114 88h44M114 96h24" stroke="#3ccab3" stroke-width="3" stroke-linecap="round"/><text x="150" y="104" ${z} font-size="9" fill="#ff8f6b">欢迎</text>
  <path d="M200 100h22l-2 22h-18z" fill="#d8362a"/><path d="M222 104q9 3 0 12" stroke="#d8362a" stroke-width="3" fill="none"/><path d="M206 96q-3-6 0-10M214 96q-3-6 0-10" stroke="#9aa" stroke-width="2" fill="none"/>
  <g><path d="M262 122h26l-3-16h-20z" fill="#e2e2e2"/><path d="M275 106q-16-10-14-30q8 14 14 30zM275 106q14-12 12-32q-10 14-12 32zM275 106q2-18 -2-34" fill="#3f9a5c"/></g></svg>`;
+if(k==='s5')return`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="g5"><stop offset="0" stop-color="#ffd98a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>
+ <rect width="320" height="180" fill="#0f2f3a"/><rect x="186" y="14" width="118" height="96" fill="#173f4d"/><circle cx="270" cy="38" r="12" fill="#f5efd6"/><circle cx="265" cy="35" r="12" fill="#173f4d"/>
+ <g fill="#0b2530"><rect x="190" y="70" width="18" height="40"/><rect x="212" y="56" width="14" height="54"/><rect x="230" y="78" width="22" height="32"/><rect x="256" y="64" width="16" height="46"/><rect x="276" y="82" width="24" height="28"/></g>
+ <g fill="#ffd34d" opacity=".8"><rect x="194" y="76" width="3" height="3"/><rect x="201" y="86" width="3" height="3"/><rect x="216" y="64" width="3" height="3"/><rect x="236" y="84" width="3" height="3"/><rect x="260" y="72" width="3" height="3"/></g>
+ <path d="M186 62h118M245 14v96" stroke="#0a2028" stroke-width="5"/><rect x="186" y="14" width="118" height="96" fill="none" stroke="#0a2028" stroke-width="7"/>
+ <circle cx="70" cy="70" r="70" fill="url(#g5)"/><path d="M40 122l12-60h24l-16 60z" fill="#2a4d57"/><path d="M48 56h36l-8-18H58z" fill="#f2b134"/>
+ <rect x="0" y="122" width="320" height="10" fill="#6b4a33"/><rect x="0" y="132" width="320" height="48" fill="#24170f"/>
+ <rect x="104" y="84" width="62" height="40" rx="3" fill="#d8362a"/><rect x="104" y="84" width="62" height="10" fill="#b52a20"/><rect x="130" y="84" width="10" height="40" fill="#f2b134"/>
+ <path d="M135 84q-18-18-24-4q6 8 24 4zM135 84q18-18 24-4q-6 8-24 4z" fill="#f2b134"/>
+ <g transform="rotate(-10 222 112)"><rect x="196" y="102" width="52" height="22" rx="4" fill="#0b0b10"/><rect x="200" y="105" width="44" height="16" rx="2" fill="#3ccab3"/><text x="222" y="118" font-size="13" font-weight="800" text-anchor="middle" fill="#062a24">?</text></g>
+ <text x="135" y="72" font-family="Noto Sans SC,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#ffd98a">秘密</text></svg>`;
+ if(k==='s6')return`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g6" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dfe6ea"/><stop offset="1" stop-color="#f4f7f8"/></linearGradient></defs>
+ <rect width="320" height="180" fill="url(#g6)"/><rect x="0" y="0" width="320" height="20" fill="#2b3238"/><g fill="#fff" opacity=".9"><rect x="30" y="8" width="60" height="5" rx="2"/><rect x="130" y="8" width="60" height="5" rx="2"/><rect x="230" y="8" width="60" height="5" rx="2"/></g>
+ <rect x="22" y="34" width="120" height="34" rx="4" fill="#1b1a1f"/><circle cx="42" cy="51" r="11" fill="#7ab648"/><text x="42" y="56" font-size="13" font-weight="800" text-anchor="middle" fill="#fff">2</text><text x="92" y="57" font-family="Noto Sans SC,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#fff">号线 外滩</text>
+ <rect x="22" y="76" width="64" height="24" rx="4" fill="#d8362a"/><text x="54" y="93" font-family="Noto Sans SC,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">地铁</text>
+ <path d="M160 120V52q0-18 18-18h142v86z" fill="#e6e9ec"/><path d="M160 120V52q0-18 18-18h142v14H184q-10 0-10 10v62z" fill="#c9d0d5"/>
+ <rect x="186" y="58" width="44" height="34" rx="6" fill="#1e2a33"/><rect x="240" y="58" width="44" height="34" rx="6" fill="#1e2a33"/><rect x="294" y="58" width="30" height="34" rx="6" fill="#1e2a33"/>
+ <rect x="160" y="98" width="160" height="8" fill="#7ab648"/><circle cx="172" cy="112" r="4" fill="#ffd34d"/>
+ <rect x="0" y="120" width="320" height="60" fill="#8f979e"/><rect x="0" y="120" width="320" height="6" fill="#ffd34d"/><rect x="0" y="134" width="320" height="2" fill="#7a8288"/>
+ <g transform="translate(108 86)"><rect x="-8" y="0" width="16" height="22" rx="7" fill="#d8362a"/><circle cx="0" cy="-8" r="8" fill="#3a2a22"/><rect x="-6" y="22" width="5" height="14" fill="#1b1a1f"/><rect x="1" y="22" width="5" height="14" fill="#1b1a1f"/><rect x="8" y="6" width="12" height="10" rx="2" fill="#f2b134"/><path d="M14 6V2" stroke="#b52a20" stroke-width="2"/></g></svg>`;
+ if(k==='s7')return`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#17233d"/><circle cx="262" cy="36" r="16" fill="#f5efd6"/>
+ <rect x="90" y="30" width="140" height="150" fill="#24324f"/>${[0,1,2,3,4].map(r=>[0,1,2,3,4].map(c=>`<rect x="${102+c*25}" y="${44+r*24}" width="14" height="12" fill="${(r*3+c)%4?'#ffd98a':'#33446a'}"/>`).join('')).join('')}
+ <rect x="232" y="54" width="22" height="80" rx="3" fill="#d8362a"/><text x="243" y="84" font-family="Noto Sans SC,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#fff">酒</text><text x="243" y="106" font-family="Noto Sans SC,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#fff">店</text>
+ <rect x="0" y="160" width="320" height="20" fill="#0f1729"/><rect x="140" y="150" width="40" height="30" fill="#ffd98a"/></svg>`;
  return`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="#123b3a"/><circle cx="60" cy="40" r="50" fill="#1a504d"/><circle cx="270" cy="150" r="70" fill="#0d2e2d"/>
  <g transform="rotate(-8 160 95)"><rect x="118" y="20" width="84" height="150" rx="14" fill="#0b0b10"/><rect x="124" y="32" width="72" height="126" rx="6" fill="#e8f3f1"/>
  <rect x="130" y="44" width="54" height="22" rx="8" fill="#fff" stroke="#cfd8d6"/><text x="157" y="60" font-family="Noto Sans SC,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#1b1a1f">你在哪儿？</text>
@@ -582,7 +704,7 @@ function vocabList(){
 /* ---------- Perfil ---------- */
 const ACH=[['初','Primeira cena','Conclua sua primeira lição',()=>ORDER.some(isDone)],['集','Fim do episódio','Conclua um episódio inteiro',()=>STORIES.some(s=>s.lessons.length&&s.lessons.every(l=>isDone(l.id)))],
  ['稳','Sem tropeços','Termine uma lição sem errar',()=>Object.values(S.done).some(d=>d.perfect)],['词','Colecionador','Salve 5 palavras com contexto',()=>S.saved.length>=5],
- ['三','Três dias seguidos','Mantenha 3 dias de sequência',()=>streak()>=3],['百','100 XP','Acumule 100 pontos de experiência',()=>S.xp>=100],['全','Temporada completa','Conclua os 3 episódios',()=>ORDER.every(isDone)]];
+ ['三','Três dias seguidos','Mantenha 3 dias de sequência',()=>streak()>=3],['百','100 XP','Acumule 100 pontos de experiência',()=>S.xp>=100],['全','Temporada completa','Conclua todos os episódios',()=>ORDER.every(isDone)]];
 function vProfile(){
  const lv=level(),p=lv.to?Math.round((S.xp-lv.from)/(lv.to-lv.from)*100):100;
  return `<section class="band"><div class="wrap">
@@ -684,7 +806,7 @@ function drawStep(){
    h=`<p class="ask">Ligue os pares</p><p class="hint">Toque numa palavra e depois no significado.</p><div class="match"><div class="opts" style="margin:0">${s._l.map(w=>`<button class="opt" data-ml="${esc(w)}"><span class="hz zh">${H(w)}</span>${S.set.py?`<div class="py">${wpy(w)}</div>`:''}</button>`).join('')}</div><div class="opts" style="margin:0">${s._r.map(w=>`<button class="opt" data-mr="${esc(w)}">${esc(mean(w))}</button>`).join('')}</div></div>`}
  }
  else if(s.t==='speak'){foot='none';const x=les.lines[s.li];L.sp=0;
-  h=`<p class="ask">Fale como ${x[0]==='安娜'?'Ana':esc(wpy(x[0])||'o personagem')}</p><p class="hint">Ouça, repita em voz alta e depois tente dizer sem olhar o texto.</p>
+  h=`<p class="ask">Fale como ${esc(NAMES[x[0]]||(G[x[0]]?G[x[0]][1].replace(' (nome)',''):'o personagem'))}</p><p class="hint">Ouça, repita em voz alta e depois tente dizer sem olhar o texto.</p>
   <div class="say" id="say"><div class="row"><button class="sp big" data-say="${esc(x[1])}" aria-label="Ouvir">${IC.spk}</button><button class="sp" data-say="${esc(x[1])}" data-slow="1" style="width:56px;height:56px" aria-label="Ouvir devagar">${IC.slow}</button></div>
   <div id="sayTxt"><div class="hz zh">${hzLine(x[1])}</div><div class="py">${linePy(x[1])}</div><div class="tr">${esc(x[2])}</div></div></div>`;
   setTimeout(()=>say(x[1]),250)}
@@ -696,7 +818,7 @@ function drawStep(){
  $('#lbody').innerHTML=`<div class="wrap">${stg}${h}</div>`;$('#lbody').scrollTop=0;
  setFoot(foot);
 }
-function lineHtml(x,i,les){const right=x[0]==='安娜';const nm=G[x[0]]?G[x[0]][1].replace(' (nome)',''):'Garçom';
+function lineHtml(x,i,les){const right=x[0]==='安娜';const nm=NAMES[x[0]]||(G[x[0]]?G[x[0]][1].replace(' (nome)',''):x[0]);
  return `<div class="ln ${right?'r':''}"><span class="av" style="background:${CAST[x[0]]||'#666'}">${x[0].charAt(0)}</span><div class="bub"><div class="row" style="gap:6px"><span class="who">${esc(nm)} · <span class="zh">${x[0]}</span></span><button class="sp" style="width:32px;height:32px;margin-left:auto" data-say="${esc(x[1])}" aria-label="Ouvir fala">${IC.spk}</button></div>
  <div class="hz zh" data-li="${i}">${hzLine(x[1])}</div>${S.set.py?`<div class="py">${linePy(x[1])}</div>`:''}<div class="tr ${S.set.tr?'':'hid'}" data-tr="${esc(x[2])}">${S.set.tr?esc(x[2]):'Toque para ver a tradução'}</div></div></div>`}
 function optsHtml(s,f){if(!s._o)s._o=shuffle(s.o.map((x,i)=>({x,ok:i===s.a})));return `<div class="opts">${s._o.map((o,i)=>`<button class="opt" data-opt="${i}" aria-pressed="false">${f(o.x)}</button>`).join('')}</div>`}
