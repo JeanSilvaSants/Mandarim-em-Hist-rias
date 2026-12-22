@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mandarim em Histórias</title>
-<meta name="claude:search" content="App para aprender mandarim simplificado através de histórias originais, no estilo de um curso gamificado. O aluno segue uma trilha de episódios com diálogos em caracteres chineses, pinyin e tradução em português, faz exercícios, ganha XP e mantém uma sequência de dias. Palavras salvas guardam a frase e a lição de origem. Parecido com Duolingo, focado em contexto narrativo.">
+<meta name="claude:search" content="App para aprender mandarim simplificado através de histórias originais, no estilo de um curso gamificado. O aluno segue uma trilha de episódios com diálogos em caracteres chineses, pinyin e tradução em português, faz exercícios, ganha XP e mantém uma sequência de dias. Palavras salvas guardam a frase e a lição de origem. Tem uma trilha para quem começa do zero e outra do nível HSK 2, com simulado. Parecido com Duolingo, focado em contexto narrativo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -217,6 +217,25 @@ h2.sec{font-size:24px;margin:0 0 14px}
 .tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .empty{text-align:center;padding:30px 16px;color:var(--mute)}
 .empty .zh{font-size:44px;color:var(--line)}
+/* temporadas, simulado e lista HSK 2 */
+.seas{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:var(--soft);margin-bottom:16px;max-width:100%}
+.seas button{min-height:44px;padding:0 18px;border-radius:11px;font-weight:800;color:var(--mute)}
+.seas button[aria-pressed=true]{background:var(--red);color:#fff}
+.hero .seas{background:rgba(0,0,0,.18);margin:16px 0 0}.hero .seas button{color:#fff}.hero .seas button[aria-pressed=true]{background:#fff;color:#b52a20}
+.hero .seas+.cont{margin-top:10px}
+.eps{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:8px;margin-bottom:22px}@media(max-width:860px){.eps{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.eps button{min-height:44px;border-radius:12px;background:var(--soft);font-weight:800}
+.eps .ok{background:var(--jadebg);color:var(--jade)}.eps .now{background:var(--red);color:#fff}
+.story{scroll-margin-top:72px}.story .meta+.meta{margin-top:6px}
+.exam{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:14px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}.opts.two .opt{text-align:center}
+.star1{display:flex;gap:10px;background:var(--card);border:2px solid var(--line)}.star1>span{color:light-dark(#a86e00,var(--gold));font-size:20px;line-height:1.7}
+.fix{text-align:left}.fix h3{font-size:20px;margin:24px 0 10px}
+.tabs{flex-wrap:wrap}
+.wh{font-size:19px;margin:22px 0 10px}.wh span{font-weight:600;color:var(--mute);font-size:16px}
+.wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
+.wl button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:8px 14px;border-radius:14px;background:var(--soft);min-height:60px}
+.wl .py,.wl .wm{display:block;font-size:14.5px;line-height:1.35}.wl svg.i{color:var(--jade)}
 /* profile */
 .ph{display:flex;gap:16px;align-items:center}
 .avatar{width:72px;height:72px;border-radius:22px;background:var(--red);color:#fff;display:grid;place-items:center;font:800 32px Figtree}
@@ -494,12 +513,308 @@ const STORIES=[
 ]},
 {id:'s7',n:7,mode:'inspired',lvl:'Básico · A2',t:'Uma noite no hotel',zh:'酒店的一夜',d:'Reservas, quartos, pedidos e reclamações.',soon:true,lessons:[]}
 ];
+
+/* ================= CONTEÚDO · HSK 2 ================= */
+// Glossário extra. Palavras que já existem em G só entram aqui quando ganham um sentido novo.
+Object.assign(G,{
+'对':['duì','certo, isso; para, com (alguém)'],'要':['yào','querer; ir (fazer algo)'],'可以':['kě yǐ','poder; razoável, nada mal'],'准备':['zhǔn bèi','preparar'],
+'就':['jiù','então, é só; já (logo)'],'块':['kuài','yuan (na fala); classificador (relógios)'],'班':['bān','turma; classificador (trens, ônibus)'],'一直':['yì zhí','o tempo todo; sempre em frente'],
+'到':['dào','chegar; até'],'问题':['wèn tí','pergunta, problema'],'走':['zǒu','andar; ir embora'],'快':['kuài','rápido'],
+'旅游':['lǚ yóu','viajar, fazer turismo'],'觉得':['jué de','achar, sentir'],'最':['zuì','o mais (superlativo)'],'为什么':['wèi shén me','por quê?'],'运动':['yùn dòng','esporte; exercitar-se'],
+'踢足球':['tī zú qiú','jogar futebol'],'它':['tā','ele, ela (animal ou coisa)'],'眼睛':['yǎn jing','olho'],'多':['duō','muito; e pouco (número aproximado); quão'],
+'生病':['shēng bìng','ficar doente'],'每':['měi','cada, todo'],'早上':['zǎo shang','manhã (cedo)'],'跑步':['pǎo bù','correr'],'起床':['qǐ chuáng','levantar da cama'],'药':['yào','remédio'],
+'身体':['shēn tǐ','corpo, saúde'],'出院':['chū yuàn','receber alta do hospital'],'高':['gāo','alto'],'米':['mǐ','metro (medida)'],'休息':['xiū xi','descansar'],'时间':['shí jiān','tempo'],'是不是':['shì bu shì','é ou não é? (confirmação)'],
+'手表':['shǒu biǎo','relógio de pulso'],'千':['qiān','mil'],'报纸':['bào zhǐ','jornal'],'送':['sòng','dar de presente; levar (alguém)'],'牛奶':['niú nǎi','leite'],'房间':['fáng jiān','quarto'],
+'丈夫':['zhàng fu','marido'],'旁边':['páng biān','ao lado'],'粉色':['fěn sè','cor-de-rosa'],'颜色':['yán sè','cor'],'左边':['zuǒ bian','lado esquerdo'],'红色':['hóng sè','vermelho'],
+'快乐':['kuài lè','feliz'],'接':['jiē','atender (telefone); buscar'],'非常':['fēi cháng','muitíssimo'],'开始':['kāi shǐ','começar'],'已经':['yǐ jīng','já'],'长':['cháng','comprido, longo'],
+'帮':['bāng','ajudar'],'介绍':['jiè shào','apresentar, indicar'],'的时候':['de shí hou','quando, na hora de'],'过生日':['guò shēng rì','fazer (passar o) aniversário'],
+'外面':['wài miàn','lá fora'],'鱼':['yú','peixe'],'件':['jiàn','classificador (roupas, assuntos)'],'还':['hái','ainda; até que (razoável)'],'不错':['bú cuò','muito bom, nada mal'],'考试':['kǎo shì','prova, fazer prova'],'咖啡':['kā fēi','café'],
+'门':['mén','porta'],'外':['wài','fora'],'自行车':['zì xíng chē','bicicleta'],'羊肉':['yáng ròu','carne de carneiro'],'打篮球':['dǎ lán qiú','jogar basquete'],'因为':['yīn wèi','porque'],
+'游泳':['yóu yǒng','nadar'],'经常':['jīng cháng','com frequência'],'公斤':['gōng jīn','quilo'],'姐姐':['jiě jie','irmã mais velha'],'人人':['rén rén','todo mundo'],'个个':['gè gè','cada um, todos'],
+'教室':['jiào shì','sala de aula'],'机场':['jī chǎng','aeroporto'],'路':['lù','caminho, rua'],'离':['lí','a (distância) de'],'公共汽车':['gōng gòng qì chē','ônibus'],'慢':['màn','devagar'],
+'再':['zài','de novo; só então'],'让':['ràng','deixar; pedir que'],'告诉':['gào su','contar, avisar'],'等':['děng','esperar'],'等等':['děng deng','esperar um pouco'],'找':['zhǎo','procurar'],'找到':['zhǎo dào','encontrar'],'事情':['shì qing','assunto'],
+'白':['bái','branco'],'黑':['hēi','preto'],'贵':['guì','caro'],'好吗':['hǎo ma','tudo bem? pode ser?'],'想想':['xiǎng xiang','pensar um pouco'],'看看':['kàn kan','dar uma olhada'],
+'错':['cuò','errado'],'从':['cóng','de, a partir de'],'跳舞':['tiào wǔ','dançar'],'希望':['xī wàng','esperar, desejar; desejo'],'懂':['dǒng','entender'],'完':['wán','terminar'],'题':['tí','questão (de prova)'],'次':['cì','vez'],
+'课':['kè','aula'],'帮助':['bāng zhù','ajuda, ajudar'],'哥哥':['gē ge','irmão mais velho'],'鸡蛋':['jī dàn','ovo'],'西瓜':['xī guā','melancia'],'正在':['zhèng zài','estar (fazendo) agora'],'洗':['xǐ','lavar'],
+'唱歌':['chàng gē','cantar'],'男':['nán','homem, masculino'],'女':['nǚ','mulher, feminino'],'孩子':['hái zi','criança, filho'],'右边':['yòu bian','lado direito'],'比':['bǐ','(comparado) do que'],'便宜':['pián yi','barato'],
+'说话':['shuō huà','falar, conversar'],'去年':['qù nián','ano passado'],'姓':['xìng','ter o sobrenome'],
+'妻子':['qī zi','esposa'],'雪':['xuě','neve'],'零':['líng','zero'],'度':['dù','grau'],'穿':['chuān','vestir'],'进':['jìn','entrar'],'弟弟':['dì di','irmão mais novo'],'近':['jìn','perto'],'少':['shǎo','pouco'],
+'着':['zhe','partícula de estado contínuo'],'手':['shǒu','mão'],'拿':['ná','segurar, pegar'],'铅笔':['qiān bǐ','lápis'],'长得':['zhǎng de','ter aparência (ser fisicamente)'],'笑':['xiào','rir, sorrir'],'宾馆':['bīn guǎn','hotel'],'路口':['lù kǒu','cruzamento, esquina'],
+'意思':['yì si','significado'],'有意思':['yǒu yì si','interessante'],'但是':['dàn shì','mas'],'虽然':['suī rán','embora'],'玩儿':['wánr','brincar, passear'],'晴':['qíng','(céu) limpo'],'百':['bǎi','cem, centena'],
+'日':['rì','dia (data)'],'新年':['xīn nián','Ano Novo'],'火车站':['huǒ chē zhàn','estação de trem'],'大家':['dà jiā','todos, pessoal'],'更':['gèng','ainda mais'],'阴':['yīn','nublado'],
+// apoio (HSK 1 e palavras da história)
+'天气':['tiān qì','tempo (clima)'],'冷':['lěng','frio'],'热':['rè','quente'],'时候':['shí hou','momento, quando'],'月':['yuè','mês'],'猫':['māo','gato'],'一只':['yì zhī','um (classificador de animais)'],'岁':['suì','anos (de idade)'],
+'漂亮':['piào liang','bonito'],'小':['xiǎo','pequeno'],'大':['dà','grande; mais velho'],'球':['qiú','bola'],'家':['jiā','casa, família'],'住':['zhù','morar'],'房子':['fáng zi','casa, apartamento'],'您':['nín','o senhor, a senhora'],'儿子':['ér zi','filho'],
+'医院':['yī yuàn','hospital'],'医生':['yī shēng','médico'],'睡觉':['shuì jiào','dormir'],'这些':['zhè xiē','estes, estas'],'东西':['dōng xi','coisa'],'喝':['hē','beber'],'和':['hé','e; com'],'字':['zì','caractere, letra'],
+'上面':['shàng miàn','em cima'],'上':['shàng','em cima; anterior; ir a (aula)'],'里':['lǐ','dentro'],'里面':['lǐ miàn','lá dentro'],'年':['nián','ano'],'都':['dōu','todos; já'],'打电话':['dǎ diàn huà','telefonar'],'电话':['diàn huà','telefone, ligação'],'以前':['yǐ qián','antes, atrás'],
+'商店':['shāng diàn','loja'],'衣服':['yī fu','roupa'],'怎么样':['zěn me yàng','que tal?'],'好看':['hǎo kàn','bonito'],'星期':['xīng qī','semana'],'星期一':['xīng qī yī','segunda-feira'],'星期五':['xīng qī wǔ','sexta-feira'],'星期六':['xīng qī liù','sábado'],
+'汉语':['Hàn yǔ','chinês (língua)'],'累':['lèi','cansado'],'骑':['qí','andar de (bicicleta)'],'地铁':['dì tiě','metrô'],'飞机':['fēi jī','avião'],'火车':['huǒ chē','trem'],'女儿':['nǚ ér','filha'],'爸爸':['bà ba','pai'],'妈妈':['mā ma','mãe'],
+'做':['zuò','fazer'],'听':['tīng','ouvir'],'老师':['lǎo shī','professor(a)'],'桌子':['zhuō zi','mesa'],'早饭':['zǎo fàn','café da manhã'],'吃饭':['chī fàn','comer, fazer uma refeição'],'做饭':['zuò fàn','cozinhar'],'这儿':['zhèr','aqui'],'上学':['shàng xué','ir à escola'],
+'八':['bā','oito'],'七':['qī','sete'],'十二':['shí èr','doze'],'三十一':['sān shí yī','trinta e um'],'开':['kāi','abrir; dirigir; partir'],'写':['xiě','escrever'],'见':['jiàn','ver, encontrar'],'电影':['diàn yǐng','filme'],'水':['shuǐ','água'],'明年':['míng nián','ano que vem'],'哈哈':['hā hā','haha'],
+'那儿':['nàr','lá, ali'],'工作':['gōng zuò','trabalho, trabalhar'],'他们':['tā men','eles'],'客气':['kè qi','cerimonioso, educado'],'起':['qǐ','levantar'],'早':['zǎo','cedo'],'晚':['wǎn','tarde'],
+'北京':['Běi jīng','Pequim'],'长城':['Cháng chéng','Grande Muralha'],'咪咪':['Mīmi','Mimi (nome da gata)',1],'林':['Lín','Lin (sobrenome)',1],'林月':['Lín Yuè','Lin Yue (nome)',1],'林先生':['Lín xiānsheng','Sr. Lin (nome)',1],'王雨':['Wáng Yǔ','Wang Yu (nome)',1]
+});
+Object.assign(PUN,{'＿':' ___','：':':'});
+Object.assign(NAMES,{'老师':'Professora','妹妹':'Irmã caçula'});
+Object.assign(CAST,{'林月':'#a8327d','林先生':'#5a5f2a','王雨':'#0e6fa0','老师':'#8a2fb8','妹妹':'#c0561a'});
+
+// Atalhos para escrever exercícios. Em todos, a primeira opção é a certa (a ordem é embaralhada na tela).
+const xC=(p,o,q)=>({k:'choose',p,q,o,a:0});      // escolher a frase
+const xO=(p,a,...x)=>({k:'order',p,a,x});        // montar a frase; x = peças que sobram
+const xF=(p,s,...o)=>({k:'fill',p,s,o,a:0});     // completar a lacuna ＿
+const xJ=(s,q,a)=>({k:'judge',s,q,a});           // ler um texto curto e julgar 对 / 错
+const xL=(s,...o)=>({k:'listen',s,o,a:0});       // ouvir e escolher a tradução
+const uQ=(q,...o)=>({q,o,a:0});
+
+const HSK2=[
+{t:'A melhor época para viajar',zh:'九月去哪儿？',d:'Planos de viagem, opiniões e uma gata nova.',lessons:[
+ {t:'Setembro em Pequim',zh:'什么时候去最好？',
+  ctx:'Domingo quente de julho em Xangai. Depois do passeio no Bund, Ana e Wang Lei tomam sorvete e sonham com a primeira viagem.',
+  lines:[['王磊','安娜 ， 你 要 去 哪儿 旅游 ？','Ana, para onde você vai viajar?'],['安娜','我 要 去 北京 。 你 觉得 什么 时候 去 最 好 ？','Vou para Pequim. Quando você acha melhor ir?'],['王磊','九 月 去 最 好 。','O melhor é ir em setembro.'],['安娜','为什么 ？','Por quê?'],['王磊','九 月 的 北京 不 冷 也 不 热 ， 天气 最 好 。','Em setembro Pequim não é fria nem quente, é o melhor clima.'],['安娜','太 好 了 ！ 我们 一起 去 吧 ！','Que ótimo! Vamos juntos!']],
+  vocab:['要','旅游','觉得','最','为什么','也','一起'],
+  gram:[{t:'要 + verbo',b:'要 antes de um verbo mostra um plano ou uma vontade firme: "vou fazer". A negação costuma ser 不想 (não quero), porque 不要 soa como uma ordem.',ex:[['我 要 去 北京 旅游 。','Vou viajar para Pequim.']]},{t:'最: o mais',b:'最 vem antes do adjetivo ou de verbos como 喜欢: 最好 = o melhor, 最喜欢 = gostar mais.',ex:[['我 最 喜欢 九 月 。','Setembro é o mês de que eu mais gosto.']]}],
+  und:[uQ('Para onde Ana quer viajar?','Pequim','Brasil','Xangai'),uQ('Por que setembro é o melhor mês?','O clima é agradável','Os bilhetes são baratos','Wang Lei está de férias')],
+  ex:[xF('Você acha melhor ir quando?','你 ＿ 什么 时候 去 最 好 ？','觉得','认识','旅游'),xO('Vou viajar para Pequim.','我 要 去 北京 旅游 。','最'),xJ('九 月 的 北京 天气 最 好 ， 不 冷 也 不 热 。','九 月 去 北京 旅游 很 好 。',true),xL('你 要 去 哪儿 旅游 ？','Para onde você vai viajar?','Quando você vai viajar?','Por que você vai viajar?'),xC('Wang Lei sugere setembro. Como perguntar o motivo?',['为什么 ？','什么 时候 ？','在 哪儿 ？'],'九 月 去 最 好 。')],speak:[1,4]},
+ {t:'A gata de Chen Jing',zh:'它几岁了？',
+  ctx:'Na mesma noite, Ana visita o apartamento novo de Chen Jing. Uma gata pula no colo dela antes mesmo do "oi".',
+  lines:[['安娜','你 家 有 一只 猫 ！ 它 几 岁 了 ？','Você tem uma gata em casa! Quantos anos ela tem?'],['陈静','六 个 多 月 。 它 叫 咪咪 ， 是 我 的 新 朋友 。','Seis meses e pouco. Ela se chama Mimi, é minha nova amiga.'],['安娜','它 的 眼睛 真 漂亮 ！ 它 喜欢 运动 吗 ？','Os olhos dela são lindos! Ela gosta de exercício?'],['陈静','喜欢 ！ 它 最 喜欢 踢足球 ， 我 家 有 十 几 个 小 球 。','Gosta! O que ela mais ama é jogar futebol, tenho umas dez e tantas bolinhas em casa.'],['安娜','我 也 想 住 在 这儿 ！','Eu também quero morar aqui!'],['陈静','好 啊 ！ 这儿 有 两 个 房间 ， 你 来 吧 ！','Boa! Aqui tem dois quartos, vem!']],
+  vocab:['它','眼睛','新','运动','踢足球','多'],
+  gram:[{t:'几 e 多: números aproximados',b:'几 pode indicar um número de 1 a 9: 十几个 = de onze a dezenove, 几十个 = algumas dezenas. 多 depois do número quer dizer "e pouco": 十多个 = dez e poucos. Com um número menor que dez, 多 vem depois do classificador: 六个多月 = seis meses e pouco.',ex:[['我 家 有 十 几 个 球 。','Tenho em casa mais de dez bolas.'],['它 六 个 多 月 了 。','Ela já tem seis meses e pouco.']]}],
+  und:[uQ('Quem é Mimi?','A gata de Chen Jing','A irmã de Chen Jing','Uma colega de trabalho'),uQ('O que Chen Jing propõe no fim?','Que Ana more com ela','Que Ana compre uma gata','Que joguem futebol')],
+  ex:[xF('Os olhos dela (da gata) são lindos.','＿ 的 眼睛 真 漂亮 ！','它','哪','谁'),xO('Tenho dez e tantas bolinhas em casa.','我 家 有 十 几 个 小 球 。','多'),xJ('陈静 有 一只 猫 ， 它 六 个 多 月 了 。','陈静 的 猫 一 岁 多 了 。',false),xL('它 最 喜欢 踢足球 。','O que ela mais gosta é de jogar futebol.','Ela não gosta de futebol.','Ela é minha nova amiga.'),xF('Ela é minha nova amiga.','它 是 我 的 ＿ 朋友 。','新','最','多')],speak:[1,3]}]},
+{t:'A corrida das seis',zh:'跑步的朋友',d:'Rotina, saúde e um amigo que sumiu.',lessons:[
+ {t:'Todo dia de manhã',zh:'我每天早上跑步',
+  ctx:'Seis e meia da manhã, no parque. Ana resolveu correr e dá de cara com o gerente Zhang, de tênis e boné.',
+  lines:[['安娜','张经理 ， 早上 好 ！ 您 也 来 跑步 ？','Gerente Zhang, bom dia! O senhor também veio correr?'],['张经理','对 ， 我 每 天 早上 都 来 。','Sim, venho todo dia de manhã.'],['安娜','您 几 点 起床 ？','A que horas o senhor se levanta?'],['张经理','六 点 。 跑步 对 身体 很 好 。','Às seis. Correr faz bem para a saúde.'],['安娜','那 是 您 的 儿子 吗 ？ 他 多 高 ？','Aquele é o seu filho? Que altura ele tem?'],['张经理','一 米 八 。 你 知道 吗 ？ 他 每 天 都 不 想 起床 ！','Um metro e oitenta. Sabia? Todo dia ele não quer levantar!']],
+  vocab:['每','早上','跑步','起床','身体','高','米','知道'],
+  gram:[{t:'每 …… 都 ……',b:'每 quer dizer "cada, todo" e quase sempre anda com 都 antes do verbo: 每天都, 每个星期都, 每个人都.',ex:[['我 每 天 都 跑步 。','Corro todos os dias.']]},{t:'多 + adjetivo: "quão?"',b:'Para perguntar medida, use 多 antes do adjetivo: 多高 (que altura), 多大 (que idade), 多长 (que comprimento).',ex:[['他 多 高 ？','Que altura ele tem?'],['一 米 八 。','Um metro e oitenta.']]}],
+  und:[uQ('A que horas o gerente Zhang se levanta?','Às seis','Às seis e meia','Às oito'),uQ('O que ele conta sobre o filho?','Ele nunca quer levantar','Ele corre todo dia','Ele está doente')],
+  ex:[xF('Venho correr todo dia.','我 每 天 ＿ 来 跑步 。','都','最','多'),xO('Que altura ele tem?','他 多 高 ？','每'),xJ('张经理 每 天 早上 六 点 起床 ， 去 跑步 。','张经理 早上 不 运动 。',false),xL('跑步 对 身体 很 好 。','Correr faz bem para a saúde.','Ele corre muito bem.','Estou bem de saúde.'),xC('Perguntam a sua altura. O que você responde?',['一 米 七 。','七 点 。','七 岁 。'],'你 多 高 ？')],speak:[1,3]},
+ {t:'Você está doente?',zh:'你是不是生病了？',
+  ctx:'Wang Lei prometeu correr também, mas não apareceu. Ana liga para ele, já preocupada.',
+  lines:[['安娜','王磊 ， 你 没 来 跑步 。 你 是不是 生病 了 ？','Wang Lei, você não veio correr. Você está doente, não está?'],['王磊','是 。 昨天 我 在 医院 ， 今天 早上 出院 了 。','Estou. Ontem fiquei no hospital, tive alta hoje de manhã.'],['安娜','你 吃 药 了 吗 ？','Você tomou o remédio?'],['王磊','吃 了 。 医生 说 我 太 忙 了 ， 没有 时间 休息 。','Tomei. O médico disse que ando ocupado demais e sem tempo para descansar.'],['安娜','那 你 今天 别 上班 ， 在 家 休息 吧 。','Então não trabalhe hoje, descanse em casa.'],['王磊','好 。 明天 早上 我 也 不 跑步 ， 我 要 睡觉 ！','Está bem. Amanhã cedo também não corro, vou dormir!']],
+  vocab:['是不是','生病','出院','药','忙','时间','休息'],
+  gram:[{t:'是不是: confirmar um palpite',b:'Use 是不是 quando você já desconfia da resposta e quer confirmar. Pode vir antes do verbo ou no fim da frase. "Tomar remédio" em chinês é 吃药, literalmente "comer remédio".',ex:[['你 是不是 生病 了 ？','Você está doente, não está?'],['你 很 忙 ， 是不是 ？','Você está ocupado, não é?']]}],
+  und:[uQ('Onde Wang Lei estava ontem?','No hospital','Na empresa','No parque'),uQ('Segundo o médico, qual é o problema?','Ele trabalha demais e não descansa','Ele corre demais','Ele não toma remédio')],
+  ex:[xF('Ele tomou remédio.','他 吃 ＿ 了 。','药','忙','饿'),xO('Não tenho tempo para descansar.','我 没有 时间 休息 。','药'),xJ('王磊 昨天 在 医院 ， 今天 早上 出院 了 。','王磊 现在 不 在 医院 。',true),xL('你 是不是 生病 了 ？','Você está doente, não está?','Você está ocupado, não está?','Você tomou o remédio?'),xF('Hoje tive alta.','我 今天 ＿ 了 。','出院','生日','颜色')],speak:[0,3]}]},
+{t:'A casa nova',zh:'新家',d:'Mudança, cores e um relógio que não é de ninguém.',lessons:[
+ {t:'A vermelha é minha',zh:'红色的是我的',
+  ctx:'Dia de mudança! Ana vai morar com Chen Jing. Wang Lei, já recuperado, olha as malas empilhadas na sala.',
+  lines:[['王磊','这些 东西 都 是 你 的 吗 ？','Estas coisas são todas suas?'],['安娜','不 是 。 左边 那 个 红色 的 是 我 的 。','Não. Aquela vermelha da esquerda é a minha.'],['王磊','旁边 那 个 粉色 的 呢 ？','E a cor-de-rosa ao lado?'],['安娜','粉色 的 是 陈静 的 ， 她 最 喜欢 这 个 颜色 。','A rosa é da Chen Jing, é a cor de que ela mais gosta.'],['陈静','你们 休息 一下 吧 ， 来 喝 牛奶 。','Descansem um pouco, venham tomar leite.'],['王磊','谢谢 ！ 你们 的 房间 真 漂亮 ！','Obrigado! O quarto de vocês é lindo mesmo!']],
+  vocab:['左边','红色','旁边','粉色','颜色','一下','牛奶','房间'],
+  gram:[{t:'……的 sem o substantivo',b:'Quando já está claro do que se fala, 的 substitui o nome: 红色的 = a vermelha, 我的 = o meu, 新的 = o novo.',ex:[['左边 那 个 红色 的 是 我 的 。','Aquela vermelha da esquerda é minha.']]},{t:'Verbo + 一下',b:'一下 deixa a ação curta e o pedido mais gentil: 看一下 (dar uma olhada), 等一下 (esperar um pouco), 休息一下.',ex:[['你 来 看 一下 。','Vem dar uma olhada.']]}],
+  und:[uQ('De quem é a mala vermelha?','Da Ana','Da Chen Jing','Do Wang Lei'),uQ('Qual é a cor preferida de Chen Jing?','Rosa','Vermelho','Branco')],
+  ex:[xF('A vermelha é minha.','红色 ＿ 是 我 的 。','的','了','吗'),xO('Descansem um pouco.','你们 休息 一下 吧 。','真'),xJ('左边 的 是 红色 ， 旁边 的 是 粉色 。 安娜 的 是 红色 的 。','安娜 的 东西 在 左边 。',true),xL('她 最 喜欢 这 个 颜色 。','É a cor de que ela mais gosta.','Ela não gosta desta cor.','Ela gosta mais deste quarto.'),xC('De quem é este leite? "É meu."',['是 我 的 。','是 我 。','我 是 。'],'牛奶 是 谁 的 ？')],speak:[1,3]},
+ {t:'O relógio na gaveta',zh:'这是谁的手表？',
+  ctx:'Tarde da noite, Ana arruma o quarto novo. No fundo de uma gaveta, embrulhado em jornal, há um relógio antigo.',
+  lines:[['安娜','陈静 ， 你 来 看 一下 ！ 这 是 谁 的 手表 ？','Chen Jing, vem ver! De quem é este relógio?'],['陈静','不 是 我 的 。 旁边 是 什么 ？','Meu não é. O que é isso ao lado?'],['安娜','一 张 北京 的 报纸 。','Um jornal de Pequim.'],['陈静','这 块 手表 真 漂亮 ！ 可能 要 几 千 块 钱 。','Que relógio lindo! Deve custar alguns milhares de yuans.'],['安娜','上面 有 字 ： 送 给 我 的 丈夫 。','Tem uma inscrição: "Para o meu marido".'],['陈静','丈夫 ？ 我 没有 丈夫 啊 ！','Marido? Mas eu não tenho marido!']],
+  vocab:['手表','报纸','真','千','送','丈夫'],
+  gram:[{t:'真 e 很',b:'真 expressa surpresa ou emoção sincera: 真漂亮！ = "que lindo!". Ele não entra antes de um substantivo: diga 很漂亮的手表, e não 真漂亮的手表.',ex:[['这 块 手表 真 漂亮 ！','Que relógio lindo!']]},{t:'送给 + pessoa',b:'送 é "dar de presente". Com 给 você diz para quem: 送给妈妈 = dar para a mãe.',ex:[['这 是 送 给 你 的 。','Isto é um presente para você.']]}],
+  und:[uQ('Onde estava o relógio?','No quarto novo de Ana','Na empresa','Na loja'),uQ('O que está escrito nele?','Para o meu marido','Feliz aniversário','Pequim')],
+  ex:[xF('De quem é este relógio?','这 是 谁 的 ＿ ？','手表','报纸','丈夫'),xO('Este relógio é lindo mesmo!','这 块 手表 真 漂亮 ！','千'),xJ('安娜 的 房间 里 有 一 块 手表 。 陈静 说 ： 不 是 我 的 。','手表 是 陈静 的 。',false),xL('可能 要 几 千 块 钱 。','Deve custar alguns milhares de yuans.','Deve custar mil yuans.','Não tenho mil yuans.'),xF('Isto é um presente para você.','这 是 ＿ 给 你 的 。','送','买','说')],speak:[0,4]}]},
+{t:'O antigo morador',zh:'林先生是谁？',d:'Aniversário, ligações e a primeira pista.',lessons:[
+ {t:'Feliz aniversário!',zh:'生日快乐',
+  ctx:'Sexta à noite. Bolo na mesa, velas acesas, mas falta um convidado no aniversário de Chen Jing.',
+  lines:[['安娜','生日 快乐 ！ 这 是 送 给 你 的 。','Feliz aniversário! Isto é para você.'],['陈静','谢谢 ！ 真 漂亮 ！ 是 你 买 的 吗 ？','Obrigada! Que lindo! Foi você que comprou?'],['安娜','是 我 和 王磊 一起 买 的 。','Fui eu com o Wang Lei que compramos.'],['陈静','王磊 呢 ？ 他 今天 晚上 不 来 吗 ？','E o Wang Lei? Ele não vem hoje à noite?'],['安娜','他 在 上班 。 下班 的时候 ， 他 会 给 你 打电话 。','Está trabalhando. Quando sair, vai ligar para você.'],['陈静','已经 九 点 了 ， 我们 开始 吃 吧 ！ 今天 过生日 ， 我 真 高兴 ！','Já são nove horas, vamos começar a comer! É meu aniversário, estou tão feliz!']],
+  vocab:['生日','快乐','给','晚上','的时候','已经','开始','过生日'],
+  gram:[{t:'是 …… 的',b:'Quando todos já sabem que algo aconteceu e você quer destacar quem, quando, onde ou como, coloque a informação entre 是 e 的.',ex:[['是 我 买 的 。','Fui eu que comprei.'],['他 是 昨天 来 的 。','Foi ontem que ele veio.']]},{t:'……的时候 e 已经……了',b:'……的时候 significa "quando, na hora de" e fica no fim do trecho. 已经 anda com 了 no fim da frase: "já".',ex:[['吃饭 的时候 别 看 手机 。','Na hora de comer, não olhe o celular.'],['已经 九 点 了 。','Já são nove horas.']]}],
+  und:[uQ('Quem comprou o presente?','Ana e Wang Lei','Só a Ana','O gerente Zhang'),uQ('Por que Wang Lei não está na festa?','Está trabalhando','Está doente','Esqueceu')],
+  ex:[xF('Já são nove horas.','＿ 九 点 了 。','已经','开始','非常'),xO('Foi você que comprou?','是 你 买 的 吗 ？','给'),xJ('陈静 过生日 ， 安娜 和 王磊 给 她 买 了 礼物 。','礼物 是 安娜 一 个 人 买 的 。',false),xL('下班 的时候 ， 他 会 给 你 打电话 。','Quando sair do trabalho, ele vai ligar para você.','Ele já ligou para você do trabalho.','Ligue para ele depois do trabalho.'),xF('Vamos começar a comer!','我们 ＿ 吃 吧 ！','开始','已经','快乐')],speak:[2,4]},
+ {t:'Quem morava aqui?',zh:'是谁介绍的？',
+  ctx:'Na segunda, Ana se lembra: foi o gerente Zhang que indicou o apartamento. Talvez ele saiba de quem é o relógio.',
+  lines:[['安娜','张经理 ， 我 想 问 您 一 件 事 。','Gerente Zhang, queria perguntar uma coisa ao senhor.'],['张经理','好 ， 你 问 吧 。','Claro, pergunte.'],['安娜','那 个 房子 是 您 帮 我们 介绍 的 。 以前 谁 住 在 那儿 ？','Foi o senhor que nos indicou aquele apartamento. Quem morava lá antes?'],['张经理','林先生 。 他 在 那儿 住 了 很 长 时间 ， 是 我 非常 好 的 朋友 。','O Sr. Lin. Ele morou lá por muito tempo, é um grande amigo meu.'],['安娜','他 现在 在 哪儿 ？','Onde ele está agora?'],['张经理','两 年 以前 去 北京 了 。 我 给 他 打电话 ， 他 没 接 。','Foi para Pequim há dois anos. Eu liguei para ele, mas não atendeu.']],
+  vocab:['问','帮','介绍','长','非常','两','接'],
+  gram:[{t:'两 ou 二?',b:'Antes de um classificador ou de uma medida, "dois" é 两: 两年, 两个人, 两点. Use 二 para contar, em números de telefone, em datas e em 十二 ou 二十.',ex:[['两 年 以前 他 去 北京 了 。','Ele foi para Pequim há dois anos.']]},{t:'帮 + pessoa + verbo',b:'"Ajudar alguém a fazer" ou "fazer por alguém". Combina bem com 是……的.',ex:[['这 个 工作 是 他 帮 我 介绍 的 。','Foi ele que me indicou este trabalho.']]}],
+  und:[uQ('Quem morava no apartamento?','O Sr. Lin','O gerente Zhang','A família de Wang Lei'),uQ('Onde o Sr. Lin está agora?','Em Pequim','Em Xangai','No Brasil')],
+  ex:[xF('Ele é um grande amigo meu.','他 是 我 ＿ 好 的 朋友 。','非常','已经','开始'),xO('Ele não atendeu o telefone.','他 没 接 电话 。','问'),xJ('林先生 以前 住 在 上海 ， 两 年 以前 去 北京 了 。','林先生 现在 不 住 在 上海 。',true),xL('我 想 问 您 一 件 事 。','Queria perguntar uma coisa ao senhor.','Queria ajudar o senhor em uma coisa.','O senhor já perguntou isso.'),xC('Qual frase está correta para "dois anos"?',['两 年','二 年','两 个 年'])],speak:[2,5]}]},
+{t:'Roupa, café e prova',zh:'就买这件吧',d:'Compras, opiniões e a prova que se aproxima.',lessons:[
+ {t:'Vou levar esta!',zh:'这件怎么样？',
+  ctx:'Sábado. Chen Jing arrasta Ana para o shopping: quem vai conhecer Pequim precisa de roupa nova.',
+  lines:[['陈静','外面 太 热 了 ， 我们 去 商店 看看 吧 。','Lá fora está quente demais, vamos ver a loja.'],['安娜','好 。 你 看 ， 这 件 怎么样 ？','Tá. Olha, que tal esta?'],['陈静','还 可以 ， 有点儿 长 。','Até que vai, é um pouco comprida.'],['安娜','那 件 红色 的 呢 ？','E aquela vermelha?'],['陈静','那 件 不错 ！ 你 穿 红色 最 好看 。','Aquela é ótima! Você fica linda de vermelho.'],['安娜','好 ， 就 买 这 件 吧 ！','Certo, vou levar esta mesmo!']],
+  vocab:['外面','件','还','可以','不错','就','吧'],
+  gram:[{t:'就 + verbo: decisão tomada',b:'Depois de pensar, 就 marca a escolha: "é esta mesmo". Costuma vir com 吧 no fim.',ex:[['就 买 这 件 吧 。','Vamos levar esta mesmo.']]},{t:'还 + adjetivo: "até que…"',b:'还 antes de 可以, 不错 ou 好 dá uma nota média e aceitável: 还可以 = dá para o gasto.',ex:[['这 个 房间 还 可以 。','Este quarto até que é bom.']]}],
+  und:[uQ('O que Chen Jing acha da primeira peça?','Razoável, mas comprida','Perfeita','Cara demais'),uQ('Qual peça Ana escolhe?','A vermelha','A rosa','Nenhuma')],
+  ex:[xF('Vamos levar esta mesmo!','＿ 买 这 件 吧 ！','就','还','也'),xO('Que tal esta (roupa)?','这 件 怎么样 ？','块'),xJ('这 件 衣服 还 可以 ， 那 件 红色 的 更 好看 。 我 就 买 红色 的 。','我 买 红色 的 衣服 。',true),xL('还 可以 ， 有点儿 长 。','Até que vai, é um pouco comprida.','Muito boa, nada comprida.','Posso, mas demora um pouco.'),xF('Lá fora está quente demais.','＿ 太 热 了 。','外面','旁边','左边')],speak:[2,5]},
+ {t:'Peixe depois da prova',zh:'考试以后吃鱼',
+  ctx:'Mais tarde, num café, Wang Lei nota o rosto cansado de Ana. A prova de chinês caiu bem em setembro, e a viagem ficou para dezembro.',
+  lines:[['王磊','你 想 喝 什么 ？ 咖啡 吗 ？','O que você quer beber? Café?'],['安娜','我 不 喝 咖啡 了 。 我 有点儿 累 。','Chega de café para mim. Estou um pouco cansada.'],['王磊','怎么了 ？','O que houve?'],['安娜','下 个 月 有 汉语 考试 ， 我 还 没 准备 好 。','Mês que vem tem prova de chinês e ainda não estou preparada.'],['王磊','没问题 ！ 考试 以后 ， 我 请 你 吃 鱼 。','Sem problema! Depois da prova eu te convido para comer peixe.'],['安娜','太 好 了 ！ 吃 鱼 对 身体 很 好 。','Que ótimo! Comer peixe faz bem à saúde.']],
+  vocab:['咖啡','有点儿','考试','准备','以后','鱼','对'],
+  gram:[{t:'有点儿 ou 一点儿?',b:'有点儿 vem antes do adjetivo e tem um tom de incômodo: 有点儿累 (um pouco cansado). 一点儿 vem depois do verbo ou do adjetivo: 喝一点儿水, 便宜一点儿.',ex:[['我 有点儿 累 。','Estou um pouco cansado.'],['我 想 喝 一点儿 水 。','Quero beber um pouco de água.']]},{t:'A 对 B 好',b:'"A faz bem para B". Para o contrário: 对……不好.',ex:[['运动 对 身体 很 好 。','Exercício faz bem à saúde.']]}],
+  cult:{t:'À mesa na China',b:'Os pratos ficam no centro e todos dividem. O anfitrião insiste para você comer mais, e servir o vizinho é sinal de carinho. Não finque os hashis em pé no arroz, porque lembra o incenso dos funerais.'},
+  und:[uQ('Por que Ana está cansada?','Está se preparando para uma prova','Bebeu café demais','Trabalhou no sábado'),uQ('O que Wang Lei promete?','Convidá-la para comer peixe','Fazer a prova com ela','Pagar o café todo dia')],
+  ex:[xF('Estou um pouco cansada.','我 ＿ 累 。','有点儿','一点儿','一下'),xO('Comer peixe faz bem à saúde.','吃 鱼 对 身体 很 好 。','给'),xJ('安娜 下 个 月 有 考试 ， 她 还 没 准备 好 。','安娜 已经 考试 了 。',false),xL('考试 以后 ， 我 请 你 吃 鱼 。','Depois da prova eu te convido para comer peixe.','Antes da prova vamos comer peixe.','Depois do peixe eu preparo a prova.'),xF('Ainda não me preparei.','我 还 没 ＿ 好 。','准备','旅游','介绍')],speak:[3,4]}]},
+{t:'Jantar em família',zh:'王磊的家',d:'Comida, motivos e uma família de atletas.',lessons:[
+ {t:'Por que parou de comer?',zh:'你怎么不吃了？',
+  ctx:'Wang Lei convida Ana para jantar com a família. Quem cozinha é Wang Yu, a irmã mais velha, famosa pelo macarrão de carneiro.',
+  lines:[['王雨','安娜 ， 羊肉 面条 好吃 吗 ？','Ana, o macarrão de carneiro está gostoso?'],['安娜','非常 好吃 ！ 谢谢 姐姐 ！','Delicioso! Obrigada, irmã!'],['王雨','那 你 怎么 不 吃 了 ？','Então por que você parou de comer?'],['安娜','因为 我 已经 吃 了 两 碗 了 ！','Porque já comi duas tigelas!'],['王雨','王磊 ， 你 怎么 也 不 吃 了 ？','Wang Lei, por que você também parou?'],['王磊','因为 我 八 十 公斤 了 ， 所以 要 少 吃 一点儿 。','Porque já estou com oitenta quilos, então tenho que comer um pouco menos.']],
+  vocab:['羊肉','面条','好吃','姐姐','因为','所以','公斤'],
+  gram:[{t:'因为 …… ，所以 ……',b:'Em português escolhemos "porque" ou "por isso". Em chinês, os dois podem aparecer juntos: 因为 abre a causa e 所以 abre a consequência. Um deles pode ser omitido.',ex:[['因为 我 生病 了 ， 所以 没 去 上班 。','Como fiquei doente, não fui trabalhar.']]},{t:'怎么 = "por que"',b:'怎么 também pergunta o motivo, com surpresa: 你怎么不吃了？ = "ué, por que parou de comer?".',ex:[['你 怎么 没 来 ？','Por que você não veio?']]}],
+  und:[uQ('Por que Ana parou de comer?','Já comeu duas tigelas','Não gosta de carneiro','Está doente'),uQ('E Wang Lei?','Quer comer menos por causa do peso','Já jantou','Não gostou do macarrão')],
+  ex:[xF('Como estou ocupado, não vou.','因为 我 很 忙 ， ＿ 我 不 去 。','所以','因为','已经'),xO('Por que você parou de comer?','你 怎么 不 吃 了 ？','什么'),xJ('因为 羊肉 面条 非常 好吃 ， 所以 安娜 吃 了 两 碗 。','安娜 觉得 面条 不 好吃 。',false),xL('要 少 吃 一点儿 。','Tenho que comer um pouco menos.','Tenho que comer um pouco mais.','Comi só um pouquinho.'),xC('Perguntam por que você não foi. Qual resposta combina?',['因为 我 生病 了 。','所以 我 生病 。','我 生病 吗 ？'],'你 怎么 没 来 ？')],speak:[3,5]},
+ {t:'Uma família de atletas',zh:'人人都喜欢运动',
+  ctx:'Depois do jantar, Ana repara numa bicicleta azul encostada na porta.',
+  lines:[['安娜','门 外 的 自行车 是 谁 的 ？','De quem é a bicicleta do lado de fora da porta?'],['王雨','我 的 。 我 经常 骑 自行车 去 游泳 。','Minha. Vou nadar de bicicleta com frequência.'],['安娜','你们 家 人人 都 喜欢 运动 吗 ？','Na sua família todo mundo gosta de esporte?'],['王雨','对 ！ 王磊 经常 打篮球 ， 妹妹 喜欢 跑步 。','Sim! O Wang Lei joga basquete sempre e nossa irmã caçula gosta de correr.'],['安娜','所以 你们 个个 都 很 高 ！','Por isso vocês são todos altos!'],['王雨','星期六 你 也 来 游泳 吧 ！','Sábado venha nadar também!']],
+  vocab:['门','外','自行车','经常','游泳','打篮球','人人','个个'],
+  gram:[{t:'人人, 个个, 天天',b:'Repetir o classificador (ou certos nomes) quer dizer "cada um, sem exceção". Costuma vir com 都: 人人都, 个个都, 天天都.',ex:[['他们 个个 都 很 高 。','Eles são altos, cada um deles.'],['人人 都 喜欢 他 。','Todo mundo gosta dele.']]}],
+  und:[uQ('De quem é a bicicleta?','De Wang Yu','De Wang Lei','De Ana'),uQ('Que esporte Wang Lei pratica?','Basquete','Natação','Futebol')],
+  ex:[xF('Ela vai nadar com frequência.','她 ＿ 去 游泳 。','经常','非常','个个'),xO('Todo mundo gosta de esporte.','人人 都 喜欢 运动 。','每'),xJ('王雨 经常 骑 自行车 去 游泳 。','王雨 会 骑 自行车 。',true),xL('门 外 的 自行车 是 谁 的 ？','De quem é a bicicleta do lado de fora?','Onde fica a porta de fora?','Quem anda de bicicleta?'),xF('Ele joga basquete.','他 ＿ 。','打篮球','游泳','跑步')],speak:[1,4]}]},
+{t:'Longe demais',zh:'离公司远吗？',d:'Distâncias, transportes e uma corrida ao aeroporto.',lessons:[
+ {t:'Ainda estou no caminho',zh:'我还在路上呢',
+  ctx:'Segunda-feira, 9h30. A reunião já começou e o celular de Ana toca dentro de um ônibus parado no trânsito.',
+  lines:[['张经理','安娜 ， 已经 九 点 半 了 ， 你 在 哪儿 呢 ？','Ana, já são nove e meia, onde você está?'],['安娜','对不起 ！ 我 还 在 路 上 呢 。','Desculpe! Ainda estou no caminho.'],['张经理','你 的 新 家 离 公司 远 吗 ？','Sua casa nova fica longe da empresa?'],['安娜','有点儿 远 。 坐 公共汽车 要 一 个 小时 。','Um pouco. De ônibus leva uma hora.'],['张经理','公共汽车 太 慢 了 。 地铁 很 快 。','Ônibus é lento demais. O metrô é rápido.'],['安娜','好 ， 明天 我 坐 地铁 ， 二 十 分钟 就 到 ！','Certo, amanhã vou de metrô, em vinte minutos já chego!']],
+  vocab:['路','离','公司','远','公共汽车','小时','慢','快'],
+  gram:[{t:'A 离 B + 远 / 近',b:'Para falar de distância: A 离 B 远. Não use 很 nem 从 no lugar de 离. Com número: 我家离公司五公里.',ex:[['我 家 离 公司 很 远 。','Minha casa é longe da empresa.']]},{t:'还……呢 e 就',b:'还……呢 mostra que algo continua: "ainda estou…". 就 depois de um tempo diz que isso é pouco ou cedo: 二十分钟就到 = em só vinte minutos.',ex:[['他 还 在 睡觉 呢 。','Ele ainda está dormindo.'],['我 六 点 就 起床 了 。','Às seis eu já estava de pé.']]}],
+  und:[uQ('Por que Ana está atrasada?','O ônibus é lento','Esqueceu a reunião','Está doente'),uQ('Quanto tempo leva de metrô?','Vinte minutos','Meia hora','Uma hora')],
+  ex:[xF('Minha casa é longe da empresa.','我 家 ＿ 公司 很 远 。','离','从','在'),xO('Ainda estou no caminho.','我 还 在 路 上 呢 。','快'),xJ('坐 公共汽车 要 一 个 小时 ， 坐 地铁 二 十 分钟 就 到 。','公共汽车 很 快 。',false),xL('坐 公共汽车 要 一 个 小时 。','De ônibus leva uma hora.','O ônibus sai em uma hora.','Vou pegar um ônibus à uma hora.'),xF('Às seis ele já estava de pé.','他 六 点 ＿ 起床 了 。','就','还','呢')],speak:[1,3]},
+ {t:'Não vá embora ainda!',zh:'你别走！',
+  ctx:'Quinta-feira. Wang Lei vai a Pequim a trabalho por dois dias, e Ana percebe que essa é a chance de achar o Sr. Lin.',
+  lines:[['王磊','喂 ， 安娜 ， 你 还 在 教室 吗 ？','Alô, Ana, você ainda está na sala de aula?'],['安娜','没有 ， 我 在 去 机场 的 路 上 呢 。','Não, estou a caminho do aeroporto.'],['王磊','机场 离 你 家 很 远 ， 你 怎么 来 ？','O aeroporto é longe da sua casa, como você vem?'],['安娜','我 坐 地铁 ， 半 个 小时 就 到 。 你 别 走 ！','De metrô, em meia hora chego. Não vá embora!'],['王磊','我 的 飞机 九 点 走 。 有 什么 事 ？','Meu avião sai às nove. O que foi?'],['安娜','林先生 在 北京 ！ 你 帮 我 找 他 吧 ！','O Sr. Lin está em Pequim! Me ajude a encontrá-lo!']],
+  vocab:['教室','机场','走','到'],
+  gram:[{t:'呢: a ação está em curso',b:'呢 no fim da frase mostra que algo acontece agora, sozinho ou junto de 在: 我在路上呢, 他睡觉呢.',ex:[['他们 在 教室 里 上 课 呢 。','Eles estão tendo aula na sala.']]},{t:'怎么 + verbo: "de que jeito?"',b:'Antes do verbo de movimento, 怎么 pergunta o meio: 你怎么来？ A resposta usa 坐, 骑 ou 走.',ex:[['你 怎么 去 机场 ？','Como você vai ao aeroporto?'],['我 坐 地铁 去 。','Vou de metrô.']]}],
+  und:[uQ('Para onde Ana está indo?','Para o aeroporto','Para a escola','Para casa'),uQ('O que Ana pede a Wang Lei?','Que procure o Sr. Lin','Que compre um relógio','Que não viaje')],
+  ex:[xF('Meu avião sai às nove.','我 的 飞机 九 点 ＿ 。','走','离','路'),xO('Estou a caminho do aeroporto.','我 在 去 机场 的 路 上 呢 。','离'),xJ('王磊 要 坐 飞机 去 北京 ， 他 现在 在 机场 。','王磊 已经 到 北京 了 。',false),xL('半 个 小时 就 到 。','Em meia hora já chego.','Cheguei há meia hora.','O avião sai em meia hora.'),xC('Perguntam como você vai ao aeroporto.',['我 坐 地铁 去 。','机场 很 远 。','我 九 点 去 。'],'你 怎么 去 机场 ？')],speak:[1,5]}]},
+{t:'Deixe-me pensar',zh:'让我想想',d:'Escolhas difíceis, pedidos gentis e notícias de Pequim.',lessons:[
+ {t:'O branco ou o preto?',zh:'白的和黑的',
+  ctx:'Enquanto Wang Lei está em Pequim, Chen Jing e Ana procuram casacos para o inverno.',
+  lines:[['服务员','您 好 ！ 这 件 衣服 有 白 的 ， 也 有 黑 的 。','Olá! Esta roupa tem em branco e em preto.'],['陈静','让 我 想想 …… 黑 的 多少 钱 ？','Deixe-me pensar… Quanto custa a preta?'],['服务员','八 百 块 。','Oitocentos yuans.'],['陈静','太 贵 了 ！ 安娜 ， 你 帮 我 看看 ， 好吗 ？','Caro demais! Ana, me ajuda a olhar, pode ser?'],['安娜','白 的 好看 ， 也 不 贵 。','A branca é bonita e não é cara.'],['陈静','服务员 ， 我 要 这 件 白 的 ！','Moço, quero esta branca!']],
+  vocab:['服务员','白','黑','贵','想想','看看','好吗'],
+  gram:[{t:'Repetir o verbo: 看看, 想想',b:'Dobrar o verbo deixa a ação breve e leve: 看看 = dar uma olhada, 想想 = pensar um pouco. Com verbos de duas sílabas o padrão é ABAB: 休息休息.',ex:[['让 我 看看 。','Deixe-me dar uma olhada.']]},{t:'……，好吗？',b:'Faça o pedido e feche com 好吗: fica educado e pede a opinião do outro.',ex:[['我们 一起 去 ， 好吗 ？','Vamos juntos, pode ser?']]}],
+  und:[uQ('Quanto custa a peça preta?','800 yuans','80 yuans','8 mil yuans'),uQ('Qual ela compra?','A branca','A preta','As duas')],
+  ex:[xF('Caro demais!','太 ＿ 了 ！','贵','黑','慢'),xO('Deixe-me pensar um pouco.','让 我 想想 。','告诉'),xJ('黑 的 八 百 块 ， 白 的 三 百 块 。 陈静 买 了 白 的 。','陈静 买 了 贵 的 。',false),xL('你 帮 我 看看 ， 好吗 ？','Me ajuda a olhar, pode ser?','Você quer me ver?','Você está bem?'),xF('Vamos juntos, pode ser?','我们 一起 去 ， ＿ ？','好吗','为什么','什么')],speak:[1,3]},
+ {t:'Amanhã eu aviso',zh:'明天再告诉你',
+  ctx:'À noite, Wang Lei liga de Pequim. Pela voz, dá para saber que ele descobriu alguma coisa.',
+  lines:[['王磊','安娜 ， 我 找到 林先生 的 女儿 了 ！','Ana, encontrei a filha do Sr. Lin!'],['安娜','真 的 ？ 你 告诉 她 手表 的 事情 了 吗 ？','Sério? Você contou a ela sobre o relógio?'],['王磊','告诉 了 。 她 让 我 等 她 的 电话 。','Contei. Ela pediu que eu esperasse a ligação dela.'],['安娜','她 为什么 不 找 林先生 问问 ？','Por que ela não vai perguntar ao Sr. Lin?'],['王磊','他 今天 不 在 家 。 她 说 明天 再 告诉 我们 。','Hoje ele não está em casa. Ela disse que nos avisa só amanhã.'],['安娜','好 ， 那 我们 再 等等 吧 。','Está bem, então vamos esperar mais um pouco.']],
+  vocab:['找','找到','告诉','事情','让','等','再'],
+  gram:[{t:'A 让 B + verbo',b:'让 passa uma ordem, um pedido ou uma permissão adiante: B é objeto de 让 e, ao mesmo tempo, quem faz a ação. 她让我等 = ela me pediu para esperar.',ex:[['医生 让 他 休息 。','O médico mandou ele descansar.']]},{t:'再: de novo ou só depois',b:'再 fala do que ainda não aconteceu: repetir (再等等 = esperar mais) ou adiar (明天再说 = amanhã a gente vê).',ex:[['我们 明天 再 去 吧 。','Vamos deixar para ir amanhã.']]}],
+  und:[uQ('Quem Wang Lei encontrou?','A filha do Sr. Lin','O Sr. Lin','A esposa do Sr. Lin'),uQ('Quando eles terão a resposta?','Amanhã','Hoje à noite','Semana que vem')],
+  ex:[xF('O médico mandou ele descansar.','医生 ＿ 他 休息 。','让','再','告诉'),xO('Amanhã eu te aviso.','我 明天 再 告诉 你 。','让'),xJ('林月 说 ： 爸爸 今天 不 在 家 ， 我 明天 问问 他 。','林月 今天 不 能 问 爸爸 。',true),xL('她 让 我 等 她 的 电话 。','Ela pediu que eu esperasse a ligação dela.','Ela me pediu o telefone.','Ela não atendeu o telefone.'),xF('Estou procurando meu relógio.','我 在 ＿ 我 的 手表 。','找','等','让')],speak:[2,4]}]},
+{t:'O dia da prova',zh:'考试怎么样？',d:'Resultados, erros e um começo na dança.',lessons:[
+ {t:'Não consegui terminar',zh:'我没做完',
+  ctx:'Setembro. Ana sai da sala de prova com o cabelo bagunçado e a caneta ainda na mão. Wang Lei a espera com um chá.',
+  lines:[['王磊','考试 怎么样 ？ 题 多 吗 ？','Como foi a prova? Tinha muitas questões?'],['安娜','题 太 多 了 ， 我 没 做 完 。','Questões demais, não consegui terminar.'],['王磊','你 都 听 懂 了 吗 ？','Você entendeu tudo na parte de escuta?'],['安娜','听 懂 了 ， 但是 有 两 个 问题 我 做 错 了 。','Entendi, mas errei duas perguntas.'],['王磊','这 是 你 第一 次 考试 ， 已经 很 不错 了 ！','É a sua primeira prova, já está muito bom!'],['安娜','我 希望 下 次 能 做 完 ！','Espero conseguir terminar na próxima!']],
+  vocab:['题','完','懂','问题','错','第一','希望'],
+  gram:[{t:'Verbo + resultado',b:'Um segundo elemento depois do verbo conta como a ação terminou: 做完 (fazer até o fim), 听懂 (ouvir e entender), 做错 (fazer errado), 看见, 找到. A negação é 没: 没做完.',ex:[['我 听 懂 了 。','Ouvi e entendi.'],['他 没 做 完 。','Ele não terminou.']]},{t:'第 + número',b:'第 transforma o número em ordinal: 第一 (primeiro), 第二 (segundo). Depois vem o classificador: 第一个人, 第一次.',ex:[['这 是 我 第一 次 来 中国 。','É a minha primeira vez na China.']]}],
+  und:[uQ('Ana terminou a prova?','Não, eram questões demais','Sim, com folga','Ela não fez a prova'),uQ('Como Wang Lei reage?','Ele a anima','Ele fica bravo','Ele faz perguntas difíceis')],
+  ex:[xF('Ouvi e entendi.','我 听 ＿ 了 。','懂','错','题'),xO('Não terminei (de fazer).','我 没 做 完 。','不'),xJ('题 太 多 了 ， 安娜 没 做 完 。','安娜 做 完 了 。',false),xL('有 两 个 问题 我 做 错 了 。','Errei duas perguntas.','Tenho duas perguntas.','Não entendi duas perguntas.'),xF('É a primeira vez que venho.','这 是 我 ＿ 次 来 。','第一','一','希望')],speak:[1,5]},
+ {t:'Bem-vinda à dança',zh:'你从哪儿来？',
+  ctx:'Para esquecer a prova, Ana se inscreve numa aula de dança no centro cultural do bairro.',
+  lines:[['老师','欢迎 你 来 跳舞 ！ 你 是 从 哪 国 来 的 ？','Bem-vinda à dança! De que país você veio?'],['安娜','我 是 从 巴西 来 的 。 老师 ， 我 有 一 个 问题 。','Vim do Brasil. Professora, tenho uma pergunta.'],['老师','什么 问题 ？','Que pergunta?'],['安娜','我 从 星期一 到 星期五 上班 ， 星期六 能 来 吗 ？','Trabalho de segunda a sexta. Posso vir no sábado?'],['老师','能 ！ 星期六 晚上 从 七 点 开始 。','Pode! No sábado à noite começa às sete.'],['安娜','太 好 了 ！ 希望 我 能 看 懂 ！','Que ótimo! Espero conseguir acompanhar!']],
+  vocab:['欢迎','跳舞','从','上班'],
+  gram:[{t:'从 …… 到 ……',b:'从 marca o ponto de partida, no tempo ou no espaço, e fica antes do verbo. Com 到 você fecha o intervalo: de… até….',ex:[['我 从 星期一 到 星期五 上班 。','Trabalho de segunda a sexta.'],['从 我 家 到 公司 很 远 。','Da minha casa até a empresa é longe.']]}],
+  und:[uQ('Em que dias Ana trabalha?','De segunda a sexta','Só aos sábados','Todos os dias'),uQ('A que horas começa a aula de sábado?','Às sete da noite','Às sete da manhã','Às oito da noite')],
+  ex:[xF('Vim do Brasil.','我 是 ＿ 巴西 来 的 。','从','离','到'),xO('Trabalho de segunda a sexta.','我 从 星期一 到 星期五 上班 。','离'),xJ('安娜 星期六 不 上班 ， 晚上 去 跳舞 。','安娜 星期六 晚上 上班 。',false),xL('星期六 晚上 从 七 点 开始 。','No sábado à noite começa às sete.','No sábado termina às sete.','Começa às sete da manhã de sábado.'),xC('Alguém chega à sua casa. O que você diz?',['欢迎 你 来 ！','你 上班 吗 ？','再见 ！'])],speak:[1,3]}]},
+{t:'A ligação perdida',zh:'别找了',d:'Um celular sumido e uma voz de Pequim.',lessons:[
+ {t:'Pare de procurar!',zh:'手机在桌子上呢',
+  ctx:'Domingo de manhã. Almofadas no chão, gaveta aberta: Ana revira o apartamento inteiro.',
+  lines:[['安娜','我 的 手机 呢 ？ 我 找 了 半 个 小时 了 ！','Cadê meu celular? Estou procurando há meia hora!'],['陈静','别 找 了 ， 手机 在 桌子 上 呢 。','Pare de procurar, está em cima da mesa.'],['安娜','谢谢 ！ 啊 ， 有 一 个 北京 的 电话 ， 我 没 接 ！','Obrigada! Ah, tem uma ligação de Pequim que não atendi!'],['陈静','那 时候 你 正在 做 什么 ？','O que você estava fazendo nessa hora?'],['安娜','我 正在 洗 衣服 呢 。','Eu estava lavando roupa.'],['陈静','别 想 了 ， 给 她 打电话 吧 ！','Pare de pensar nisso, ligue para ela!']],
+  vocab:['手机','别','正在','洗'],
+  gram:[{t:'别 …… 了 / 不要 …… 了',b:'Pede que alguém pare o que está fazendo: 别找了 = pare de procurar. Sem 了, é um conselho para não começar: 别去 = não vá.',ex:[['别 说话 了 ， 开始 考试 了 。','Parem de conversar, a prova começou.']]},{t:'正在 …… 呢',b:'Mostra a ação bem no meio, agora ou naquele momento. Você pode usar 正在, 在 ou só 呢 no fim.',ex:[['他 正在 睡觉 呢 。','Ele está dormindo agora.']]}],
+  und:[uQ('Onde estava o celular?','Na mesa','Na máquina de lavar','No quarto de Chen Jing'),uQ('Por que Ana não atendeu?','Estava lavando roupa','Estava dormindo','Estava na aula')],
+  ex:[xF('Pare de procurar.','＿ 找 了 。','别','没','正在'),xO('Estou lavando roupa.','我 正在 洗 衣服 呢 。','别'),xJ('安娜 洗 衣服 的时候 ， 有 人 给 她 打电话 ， 她 没 接 。','安娜 接 电话 了 。',false),xL('手机 在 桌子 上 呢 。','O celular está em cima da mesa.','O celular não está na mesa.','A mesa é pequena.'),xF('Ele está dormindo agora.','他 ＿ 睡觉 呢 。','正在','已经','经常')],speak:[1,4]},
+ {t:'A voz de Lin Yue',zh:'谢谢你的帮助',
+  ctx:'Ana respira fundo e aperta o botão de ligar. Do outro lado, uma mulher atende no primeiro toque.',
+  lines:[['林月','喂 ， 你好 ！ 我 是 林月 。 你 在 上 课 吗 ？','Alô, olá! Sou a Lin Yue. Você está em aula?'],['安娜','今天 没有 课 。 我 正在 吃 早饭 ， 吃 鸡蛋 和 西瓜 。','Hoje não tem aula. Estou tomando café: ovo e melancia.'],['林月','谢谢 你 的 帮助 ！ 那 块 手表 是 妈妈 送 给 爸爸 的 。','Obrigada pela ajuda! Foi minha mãe que deu aquele relógio ao meu pai.'],['安娜','林先生 知道 了 吗 ？','O Sr. Lin já sabe?'],['林月','还 不 知道 。 他 和 哥哥 找 了 两 年 ！ 你 对 我们 真 好 。','Ainda não. Ele e meu irmão procuraram por dois anos! Você é muito boa com a gente.'],['安娜','别 客气 ！ 十二 月 我们 去 北京 ， 我 想 送 给 他 。','Imagina! Em dezembro vamos a Pequim, quero entregar a ele.']],
+  vocab:['课','帮助','哥哥','鸡蛋','西瓜','对'],
+  gram:[{t:'对 + pessoa',b:'对 aponta para quem recebe a atitude: 对我很好 = é bom comigo, 对他说 = dizer a ele. Fica antes do verbo ou do adjetivo.',ex:[['她 对 我 非常 好 。','Ela é muito boa comigo.'],['他 对 我 笑 了 。','Ele sorriu para mim.']]}],
+  cult:{t:'O chá chinês',b:'Oferecer chá (茶 chá) é o gesto básico de boas-vindas. Quem recebe pode bater de leve dois dedos na mesa para agradecer. Verde, preto (chamado 红茶, "chá vermelho") e oolong são os tipos mais comuns.'},
+  und:[uQ('Quem deu o relógio ao Sr. Lin?','A esposa dele','A filha','O filho'),uQ('O que Ana quer fazer em dezembro?','Entregar o relógio pessoalmente','Vender o relógio','Mandar pelo correio')],
+  ex:[xF('Ela é muito boa comigo.','她 ＿ 我 非常 好 。','对','从','离'),xO('Obrigada pela sua ajuda!','谢谢 你 的 帮助 ！','课'),xJ('手表 是 林月 的 妈妈 买 的 ， 她 送 给 了 林先生 。','手表 是 送 给 林先生 的 。',true),xL('他 和 哥哥 找 了 两 年 ！','Ele e meu irmão procuraram por dois anos!','Ele encontrou meu irmão há dois anos!','Meu irmão é dois anos mais velho!'),xF('Hoje não tem aula.','今天 没有 ＿ 。','课','题','路')],speak:[2,5]}]},
+{t:'A foto antiga',zh:'照片里的人',d:'Comparações e um mistério numa foto de família.',lessons:[
+ {t:'Três anos mais velho',zh:'他比她大三岁',
+  ctx:'Lin Yue manda uma foto da família pelo celular. Ana e Chen Jing examinam cada rosto.',
+  lines:[['陈静','右边 这 个 女 的 是 林月 吗 ？','Esta mulher da direita é a Lin Yue?'],['安娜','对 。 旁边 那 个 男 的 是 她 哥哥 。','É. Aquele homem ao lado é o irmão dela.'],['陈静','哥哥 比 她 大 几 岁 ？','Quantos anos ele é mais velho que ela?'],['安娜','大 三 岁 。 你 看 ， 他 比 爸爸 高 ！','Três. Olha, ele é mais alto que o pai!'],['陈静','那 个 孩子 是 谁 ？','Quem é aquela criança?'],['安娜','是 哥哥 的 孩子 ， 去年 开始 上学 。','É o filho do irmão, começou a escola no ano passado.']],
+  vocab:['右边','女','男','比','孩子','去年'],
+  gram:[{t:'A 比 B + adjetivo',b:'比 compara: 他比爸爸高 = ele é mais alto que o pai. Não use 很 nem 非常 antes do adjetivo. A diferença vem depois: 大三岁. Para negar, use 没有: 我没有他高 = não sou tão alto quanto ele.',ex:[['他 比 我 大 三 岁 。','Ele é três anos mais velho que eu.'],['今天 比 昨天 冷 。','Hoje está mais frio que ontem.']]}],
+  und:[uQ('Quem é o homem ao lado de Lin Yue?','O irmão mais velho','O marido','O pai'),uQ('O que aconteceu no ano passado?','A criança começou a escola','A foto foi tirada','O Sr. Lin se mudou')],
+  ex:[xF('Ele é mais alto que o pai.','他 ＿ 爸爸 高 。','比','很','对'),xO('Ele é três anos mais velho que ela.','他 比 她 大 三 岁 。','很'),xJ('林月 三 十 岁 ， 她 哥哥 三 十 三 岁 。','哥哥 比 林月 大 三 岁 。',true),xL('他 比 爸爸 高 ！','Ele é mais alto que o pai!','O pai é mais alto que ele!','Ele é tão alto quanto o pai!'),xC('Qual frase está correta?',['今天 比 昨天 冷 。','今天 比 昨天 很 冷 。','今天 昨天 比 冷 。'])],speak:[2,3]},
+ {t:'A mulher que canta',zh:'唱歌的人是谁？',
+  ctx:'Junto com a foto veio um vídeo antigo, cheio de chuviscos. Alguém canta numa festa.',
+  lines:[['陈静','正在 唱歌 的 那 个 人 是 谁 ？','Quem é aquela pessoa que está cantando?'],['安娜','可能 是 林月 的 妈妈 。','Talvez seja a mãe da Lin Yue.'],['陈静','她 姓 什么 ？','Qual é o sobrenome dela?'],['安娜','我 不 知道 。 你 看 跟 她 说话 的 人 ， 是 林先生 ！','Não sei. Olha a pessoa que está falando com ela, é o Sr. Lin!'],['陈静','他 有 那 块 手表 ！ 我们 十二 月 一起 去 北京 吧 。 坐 火车 比 坐 飞机 便宜 吗 ？','Ele está com aquele relógio! Vamos juntas a Pequim em dezembro. De trem é mais barato que de avião?'],['安娜','便宜 一点儿 。 就 坐 火车 吧 ！','Um pouco mais barato. Vamos de trem mesmo!']],
+  vocab:['唱歌','可能','姓','说话','便宜'],
+  gram:[{t:'Verbo + 的 + nome',b:'Em chinês a descrição vem antes do nome, ligada por 的. O nosso "a pessoa que canta" vira 唱歌的人; "o livro que comprei" segue a mesma ordem: 我买的……',ex:[['跟 她 说话 的 人 是 我 哥哥 。','A pessoa que está falando com ela é meu irmão.'],['这 是 我 昨天 买 的 手表 。','Este é o relógio que comprei ontem.']]},{t:'可能',b:'可能 = "talvez, é possível que". Vem antes do verbo ou no começo da frase.',ex:[['他 可能 不 来 了 。','Talvez ele não venha mais.']]}],
+  und:[uQ('Quem provavelmente está cantando?','A mãe de Lin Yue','Lin Yue','Chen Jing'),uQ('Como elas vão a Pequim?','De trem','De avião','De ônibus')],
+  ex:[xF('Talvez ele não venha mais.','他 ＿ 不 来 了 。','可能','便宜','说话'),xO('Quem é a pessoa que está cantando?','唱歌 的 人 是 谁 ？','姓'),xJ('坐 火车 五 百 块 ， 坐 飞机 八 百 块 。','坐 火车 比 坐 飞机 便宜 。',true),xL('跟 她 说话 的 人 是 林先生 。','A pessoa que fala com ela é o Sr. Lin.','Ela quer falar com o Sr. Lin.','O Sr. Lin não fala com ela.'),xC('Perguntam o seu sobrenome.',['我 姓 林 。','我 很 好 。','我 三 十 岁 。'],'你 姓 什么 ？')],speak:[1,3]}]},
+{t:'Neve em Pequim',zh:'北京下雪了',d:'Frio, roupas e uma recepção calorosa.',lessons:[
+ {t:'Roupa de menos',zh:'你穿得太少了',
+  ctx:'Dezembro. Ana e Chen Jing desembarcam em Pequim com casacos de Xangai. Lin Yue espera com dois cachecóis na mão.',
+  lines:[['林月','安娜 ！ 下 雪 了 ， 你 穿 得 太 少 了 ！','Ana! Está nevando, você está com roupa de menos!'],['安娜','真 冷 啊 ！ 今天 多少 度 ？','Que frio! Quantos graus faz hoje?'],['林月','零 下 五 度 。','Cinco graus abaixo de zero.'],['安娜','上海 比 这儿 高 十 度 ！','Em Xangai faz dez graus a mais que aqui!'],['林月','快 进 来 吧 ， 车 里 不 冷 。','Entre logo, dentro do carro não está frio.'],['安娜','谢谢 ！ 你 看 ， 这 雪 真 漂亮 ！','Obrigada! Olha, que neve linda!']],
+  vocab:['雪','穿','得','少','零','度','进'],
+  gram:[{t:'Verbo + 得 + avaliação',b:'得 liga o verbo a um comentário sobre como a ação é feita: 穿得太少, 说得很好, 来得早. Para negar, o 不 vai depois de 得: 说得不好.',ex:[['他 说 得 很 好 。','Ele fala muito bem.'],['我 起床 起 得 早 。','Eu me levanto cedo.']]}],
+  und:[uQ('Como está o tempo?','Nevando, cinco graus negativos','Chovendo, cinco graus','Ensolarado'),uQ('O que Lin Yue diz da roupa de Ana?','É pouca para o frio','É bonita','É cara')],
+  ex:[xF('Ele fala muito bem.','他 说 ＿ 很 好 。','得','的','了'),xO('Você está com roupa de menos!','你 穿 得 太 少 了 ！','比'),xJ('北京 今天 零 下 五 度 ， 上海 五 度 。','上海 比 北京 冷 。',false),xL('快 进 来 吧 ， 车 里 不 冷 。','Entre logo, dentro do carro não está frio.','O carro é rápido, mas frio.','Saia do carro, está quente.'),xF('Está nevando.','下 ＿ 了 。','雪','度','药')],speak:[0,3]},
+ {t:'O irmão ao volante',zh:'他开得比我好',
+  ctx:'O carro desliza devagar pelas ruas brancas. No banco da frente, um rapaz de gorro acena pelo espelho.',
+  lines:[['林月','开 车 的 这 个 人 是 我 弟弟 。','Quem está dirigindo é meu irmão mais novo.'],['安娜','你 弟弟 开 得 真 好 ！','Seu irmão dirige muito bem!'],['林月','对 ， 他 开 得 比 我 好 。','É, ele dirige melhor que eu.'],['安娜','你们 家 离 这儿 近 吗 ？','A casa de vocês fica perto daqui?'],['林月','很 近 。 哥哥 的 妻子 正在 做饭 ， 她 做 得 非常 好吃 ！','Bem perto. A esposa do meu irmão está cozinhando, ela cozinha muito bem!'],['安娜','太 好 了 ！ 林先生 身体 好 吗 ？','Que ótimo! O Sr. Lin está bem de saúde?'],['林月','他 身体 比 去年 好 。 明天 你们 去 看看 他 吧 ！','Está melhor que no ano passado. Vão visitá-lo amanhã!']],
+  vocab:['弟弟','近','妻子'],
+  gram:[{t:'比 com 得',b:'Para comparar como duas pessoas fazem algo, 比 + pessoa pode vir antes do verbo ou depois de 得: 他比我开得好 = 他开得比我好.',ex:[['他 开 得 比 我 好 。','Ele dirige melhor que eu.'],['她 比 我 说 得 快 。','Ela fala mais rápido que eu.']]}],
+  und:[uQ('Quem está dirigindo?','O irmão mais novo de Lin Yue','O irmão mais velho','O Sr. Lin'),uQ('Quem cozinha muito bem?','A esposa do irmão mais velho','Lin Yue','O irmão mais novo')],
+  ex:[xF('A casa dela fica perto daqui.','她 家 离 这儿 很 ＿ 。','近','进','少'),xO('Ele dirige melhor que eu.','他 开 得 比 我 好 。','很'),xJ('林月 开 车 开 得 慢 ， 弟弟 开 得 快 。','弟弟 开 得 比 林月 快 。',true),xL('他 身体 比 去年 好 。','A saúde dele está melhor que no ano passado.','Ele esteve doente no ano passado.','No ano passado ele estava melhor.'),xF('A esposa dele está cozinhando.','他 的 ＿ 正在 做饭 。','妻子','丈夫','弟弟')],speak:[2,4]}]},
+{t:'A porta aberta',zh:'门开着呢',d:'Um susto no hotel e o caminho até o Sr. Lin.',lessons:[
+ {t:'Tem alguém no quarto!',zh:'里面有人！',
+  ctx:'De manhã, Ana e Chen Jing voltam do café do hotel. A porta do quarto, que elas tinham fechado, está aberta.',
+  lines:[['安娜','陈静 ， 我们 的 门 怎么 开 着 ？','Chen Jing, por que nossa porta está aberta?'],['陈静','里面 有 人 ！ 他 拿 着 铅笔 ， 正在 写 字 。','Tem alguém lá dentro! Está segurando um lápis e escrevendo.'],['安娜','他 长得 很 高 ， 笑 着 看 我们 。 那 不 是 王磊 吗 ？','Ele é alto e está nos olhando sorrindo. Aquele não é o Wang Lei?'],['王磊','哈哈 ， 是 我 ！ 宾馆 的 服务员 给 我 开 的 门 。','Haha, sou eu! Foi a funcionária do hotel que abriu a porta para mim.'],['安娜','你 不 是 在 上海 上班 吗 ？','Você não estava trabalhando em Xangai?'],['王磊','我 坐 早上 第一 班 飞机 来 的 。 我 也 想 认识 林先生 ！','Vim no primeiro voo da manhã. Também quero conhecer o Sr. Lin!']],
+  vocab:['着','拿','铅笔','长得','笑','宾馆','班'],
+  gram:[{t:'Verbo + 着',b:'着 descreve um estado que continua: 门开着 (a porta está aberta), 他穿着红色的衣服 (está vestindo). Dois verbos: 笑着说 = falar sorrindo. Negação: 门没开着.',ex:[['门 开 着 呢 。','A porta está aberta.'],['她 笑 着 说 ： 欢迎 ！','Ela disse sorrindo: bem-vindo!']]},{t:'不是 …… 吗？',b:'Não é uma dúvida de verdade: você lembra o outro de algo que acha evidente. "Mas você não…?"',ex:[['你 不 是 去 北京 了 吗 ？','Você não tinha ido para Pequim?']]}],
+  und:[uQ('Quem estava no quarto?','Wang Lei','A funcionária do hotel','O Sr. Lin'),uQ('Por que ele veio?','Quer conhecer o Sr. Lin','Perdeu o emprego','Quer comprar um lápis')],
+  ex:[xF('A porta está aberta.','门 开 ＿ 呢 。','着','得','过'),xO('Aquele não é o Wang Lei?','那 不 是 王磊 吗 ？','着'),xJ('王磊 拿 着 铅笔 ， 正在 房间 里 写 字 。','王磊 在 房间 外 。',false),xL('她 笑 着 看 我们 。','Ela está nos olhando sorrindo.','Ela riu e foi embora.','Ela não quer nos ver.'),xF('Ele está segurando um lápis.','他 ＿ 着 铅笔 。','拿','笑','班')],speak:[0,2]},
+ {t:'Sempre em frente',zh:'一直往前走',
+  ctx:'Os três se perdem nas ruelas antigas de Pequim, os hutong. Wang Lei para um senhor de bicicleta.',
+  lines:[['王磊','请问 ， 林先生 家 怎么 走 ？','Com licença, como chego à casa do Sr. Lin?'],['路人','一直 往 前 走 ， 到 路口 往 右 走 。','Siga sempre em frente e, na esquina, vá para a direita.'],['王磊','离 这儿 远 吗 ？','Fica longe daqui?'],['路人','不 远 ， 走 五 分钟 就 到 。','Não, são só cinco minutos a pé.'],['安娜','你们 看 ！ 门 外 有 一 个 人 ， 手 里 拿 着 报纸 。','Olhem! Tem um homem do lado de fora da porta, com um jornal na mão.'],['王磊','那 不 是 林先生 吗 ？ 他 对 我们 笑 呢 ！','Aquele não é o Sr. Lin? Ele está sorrindo para nós!']],
+  vocab:['一直','往','路口','手'],
+  gram:[{t:'往 + direção + verbo',b:'往 indica para que lado se vai: 往前走, 往右走, 往左拐. Junte 一直 para "sempre reto" e 到……往…… para dizer onde virar.',ex:[['到 路口 往 左 拐 。','Na esquina, vire à esquerda.'],['一直 往 前 走 。','Siga sempre em frente.']]}],
+  und:[uQ('O que fazer na esquina?','Ir para a direita','Ir para a esquerda','Seguir em frente'),uQ('O que o homem tem na mão?','Um jornal','Um relógio','Um lápis')],
+  ex:[xF('Na esquina, vá para a direita.','到 路口 ＿ 右 走 。','往','从','离'),xO('Siga sempre em frente.','一直 往 前 走 。','从'),xJ('一直 往 前 走 ， 到 路口 往 左 走 ， 就 是 宾馆 。','宾馆 在 路口 右边 。',false),xL('他 手 里 拿 着 报纸 。','Ele tem um jornal na mão.','Ele está lendo no quarto.','Ele comprou um jornal.'),xC('Como perguntar o caminho?',['请问 ， 火车站 怎么 走 ？','请问 ， 火车站 几 点 走 ？','请问 ， 你 走 吗 ？'])],speak:[1,4]}]},
+{t:'O relógio volta para casa',zh:'你看过那个电影吗？',d:'Experiências, lembranças e a Grande Muralha.',lessons:[
+ {t:'Dois anos procurando',zh:'我找过很多次',
+  ctx:'Sala pequena, chá quente, fotos nas paredes. Ana coloca o embrulho de jornal nas mãos do Sr. Lin.',
+  lines:[['安娜','林先生 ， 您 见 过 这 块 手表 吗 ？','Sr. Lin, o senhor já viu este relógio?'],['林先生','啊 ！ 我 的 手表 ！ 我 找 过 很 多 次 ， 都 没 找到 。','Ah! O meu relógio! Procurei muitas vezes e nunca achei.'],['安娜','您 的 妻子 为什么 送 您 手表 ？ 是 什么 意思 ？','Por que sua esposa lhe deu um relógio? O que significa?'],['林先生','我们 第一 次 去 看 电影 的时候 ， 我 到 得 太 晚 了 ！','Quando fomos ao cinema pela primeira vez, cheguei tarde demais!'],['安娜','真 有意思 ！ 那 个 电影 好看 吗 ？','Que interessante! E o filme era bom?'],['林先生','我 不 知道 ， 我 一直 在 看 她 ！','Não sei, fiquei o tempo todo olhando para ela!']],
+  vocab:['过','次','意思','有意思'],
+  gram:[{t:'Verbo + 过: experiência',b:'过 diz que algo já aconteceu alguma vez na vida: 我去过北京 = já estive em Pequim. A negação é 没: 我没去过. Compare: 我去了北京 conta um fato concluído; 去过 fala da experiência.',ex:[['你 看 过 这 个 电影 吗 ？','Você já viu este filme?'],['我 没 去 过 长城 。','Nunca fui à Grande Muralha.']]},{t:'Verbo + 过 + número + 次',b:'次 conta quantas vezes: 看过两次 = já vi duas vezes.',ex:[['我 去 过 三 次 。','Já fui três vezes.']]}],
+  und:[uQ('Por que a esposa deu o relógio?','Ele chegou tarde no primeiro encontro','Era aniversário dele','Ele perdeu o antigo'),uQ('O filme era bom?','Ele não sabe, só olhava para ela','Sim, muito','Não, era chato')],
+  ex:[xF('Nunca fui à Grande Muralha.','我 没 去 ＿ 长城 。','过','着','得'),xO('Já fui três vezes.','我 去 过 三 次 。','着'),xJ('那 个 电影 我 看 过 两 次 ， 很 有意思 。','我 没 看 过 那 个 电影 。',false),xL('这 个 字 是 什么 意思 ？','O que significa este caractere?','Este caractere é interessante.','Quem escreveu este caractere?'),xF('Este filme é muito interessante.','这 个 电影 很 ＿ 。','有意思','意思','多')],speak:[1,5]},
+ {t:'Frio, mas lindo',zh:'虽然冷，但是很漂亮',
+  ctx:'No dia seguinte, o céu amanhece azul. Wang Lei tem um plano para as últimas horas em Pequim.',
+  lines:[['王磊','今天 是 晴 天 ， 我们 去 长城 玩儿 吧 ！','Hoje o céu está limpo, vamos passear na Grande Muralha!'],['陈静','我 去 过 一 次 ， 但是 还 想 去 。','Já fui uma vez, mas quero ir de novo.'],['安娜','我 没 去 过 ！ 虽然 有点儿 冷 ， 但是 我 要 去 ！','Eu nunca fui! Está um pouco frio, mas eu vou!'],['王磊','安娜 ， 你 累 不 累 ？','Ana, você está cansada?'],['安娜','虽然 很 累 ， 但是 这儿 太 漂亮 了 ！','Estou, mas aqui é lindo demais!'],['陈静','你们 两 个 别 说话 了 ， 还 有 几 百 米 呢 ！','Vocês dois, parem de conversar, ainda faltam centenas de metros!']],
+  vocab:['晴','玩儿','虽然','但是','百'],
+  gram:[{t:'虽然 …… ，但是 ……',b:'"Embora…, …". Em chinês o 但是 continua na segunda parte, mesmo com 虽然 na primeira. Os dois juntos são o normal.',ex:[['虽然 很 累 ， 但是 我 很 高兴 。','Embora cansado, estou feliz.']]}],
+  und:[uQ('Quem já conhecia a Grande Muralha?','Chen Jing','Ana','Nenhum deles'),uQ('Como Ana se sente?','Cansada, mas encantada','Com medo','Entediada')],
+  ex:[xF('Embora esteja frio, eu vou.','虽然 很 冷 ， ＿ 我 要 去 。','但是','所以','因为'),xO('Vamos passear na Grande Muralha!','我们 去 长城 玩儿 吧 ！','次'),xJ('今天 虽然 是 晴 天 ， 但是 很 冷 。','今天 天气 很 热 。',false),xL('还 有 几 百 米 呢 ！','Ainda faltam centenas de metros!','São exatamente cem metros!','Faltam cem minutos!'),xF('Embora seja caro, eu gosto.','＿ 很 贵 ， 但是 我 喜欢 。','虽然','因为','所以')],speak:[2,4]}]},
+{t:'O Ano Novo está chegando',zh:'新年就要到了',d:'Despedidas, desejos e a contagem regressiva.',lessons:[
+ {t:'O trem já vai sair',zh:'火车要开了',
+  ctx:'Trinta de dezembro, estação de trem lotada. Lin Yue veio se despedir, mas falta uma pessoa.',
+  lines:[['林月','火车 要 开 了 ， 你们 的 票 呢 ？','O trem já vai sair, cadê as passagens de vocês?'],['安娜','票 在 我 这儿 ， 但是 陈静 去 买 水 了 。','As passagens estão comigo, mas a Chen Jing foi comprar água.'],['王磊','都 八 点 了 ， 她 怎么 还 不 来 ？','Já são oito horas, por que ela ainda não veio?'],['陈静','对不起 ！ 火车站 的 人 太 多 了 ！','Desculpem! A estação tem gente demais!'],['安娜','快 上 车 吧 ， 要 走 了 ！','Suba logo no trem, já vai sair!'],['林月','大家 再见 ！ 欢迎 你们 再 来 北京 ！','Tchau, pessoal! Voltem sempre a Pequim!']],
+  vocab:['票','火车站','大家'],
+  gram:[{t:'要 …… 了: está prestes a…',b:'Algo vai acontecer logo: 火车要开了. Também: 快要……了 e 就要……了. Se houver uma hora marcada, use 就要: 八点就要开了.',ex:[['要 下 雪 了 。','Vai nevar daqui a pouco.'],['火车 八 点 就 要 开 了 。','O trem já sai às oito.']]},{t:'都 …… 了: "já" com pressa',b:'都 antes de uma hora, idade ou quantidade mostra que é tarde ou muito, na opinião de quem fala.',ex:[['都 八 点 了 ， 你 还 不 起床 ？','Já são oito horas e você ainda não levantou?']]}],
+  und:[uQ('Por que Chen Jing se atrasou?','A estação estava cheia','Perdeu a passagem','Dormiu demais'),uQ('Quem veio se despedir?','Lin Yue','O Sr. Lin','Wang Yu')],
+  ex:[xF('O trem já vai sair.','火车 ＿ 开 了 。','要','过','都'),xO('Já são oito horas!','都 八 点 了 ！','要'),xJ('现在 七 点 五 十 ， 火车 八 点 开 。','火车 要 开 了 。',true),xL('欢迎 你们 再 来 北京 ！','Voltem sempre a Pequim!','Vocês já vieram a Pequim!','Bem-vindos de volta a Xangai!'),xC('Você se despede do grupo. O que diz?',['大家 再见 ！','大家 好 ！','大家 吃饭 吧 ！'])],speak:[0,2]},
+ {t:'Feliz Ano Novo!',zh:'新年快乐！',
+  ctx:'Trinta e um de dezembro, apartamento de Xangai. Mimi dorme no sofá e o relógio do Sr. Lin aparece na chamada de vídeo, no pulso dele.',
+  lines:[['陈静','今天 是 十二 月 三十一 日 ， 新年 就 要 到 了 ！','Hoje é 31 de dezembro, o Ano Novo está chegando!'],['王磊','妹妹 ， 新年 你 有 什么 希望 ？','Mana, qual é o seu desejo de Ano Novo?'],['妹妹','我 希望 比 哥哥 更 高 ！','Quero ficar ainda mais alta que o meu irmão!'],['安娜','外面 阴 天 ， 可能 要 下 雪 了 。','Lá fora está nublado, talvez vá nevar.'],['王磊','安娜 ， 你 呢 ？ 你 有 什么 希望 ？','E você, Ana? Qual é o seu desejo?'],['安娜','我 希望 大家 身体 好 ， 明年 再 一起 去 旅游 ！','Que todos tenham saúde e que a gente viaje junto de novo no ano que vem!'],['陈静','十二 点 了 ！ 新年 快乐 ！','Meia-noite! Feliz Ano Novo!']],
+  vocab:['日','新年','妹妹','更','阴'],
+  gram:[{t:'更: ainda mais',b:'更 vai antes do adjetivo e supõe que o primeiro já era assim: 他高，我更高. Com 比: 我比他更高.',ex:[['今天 比 昨天 更 冷 。','Hoje está ainda mais frio que ontem.']]},{t:'Datas: 月 e 日',b:'A ordem vai do maior para o menor: ano, mês, dia. Na escrita usa-se 日; na fala, 号.',ex:[['十二 月 三十一 日','31 de dezembro']]}],
+  cult:{t:'O outro Ano Novo',b:'新年 pode ser o 1º de janeiro, mas a grande festa é o 春节 (Chūn Jié), o Ano Novo lunar, entre janeiro e fevereiro. As famílias se reúnem, comem jiaozi, colam papéis vermelhos na porta e dão 红包 (hóngbāo), envelopes com dinheiro, às crianças.'},
+  und:[uQ('O que a irmã caçula deseja?','Ser mais alta que o irmão','Viajar','Ver neve'),uQ('Qual é o desejo de Ana?','Saúde para todos e outra viagem','Passar na prova','Um relógio novo')],
+  ex:[xF('Hoje está ainda mais frio que ontem.','今天 比 昨天 ＿ 冷 。','更','很','最'),xO('O Ano Novo está chegando!','新年 就 要 到 了 ！','更'),xJ('今天 是 阴 天 ， 可能 要 下 雪 了 。','今天 是 晴 天 。',false),xL('我 希望 大家 身体 好 。','Desejo saúde a todos.','Todos estão bem de saúde.','Espero que todos venham.'),xF('Hoje é dia 31.','今天 是 三十一 ＿ 。','日','月','年')],speak:[0,5]}]}
+];
+// Cada episódio do HSK 2 acompanha a lição de mesmo número do livro HSK Standard Course 2.
+HSK2.forEach((s,i)=>{const n=i+1;Object.assign(s,{id:'h'+n,n,season:2,mode:'inspired',lvl:'Lição '+n+' do livro'});
+ s.lessons.forEach((l,j)=>{l.id=s.id+'l'+(j+1);if(l.vocab.length>3)l.ex.splice(2,0,{k:'match',w:l.vocab.slice(0,4)})});STORIES.push(s)});
+
 const LES={};STORIES.forEach(s=>s.lessons.forEach((l,i)=>{l.story=s;l.n=i+1;LES[l.id]=l}));
 const ORDER=STORIES.flatMap(s=>s.lessons.map(l=>l.id));
+// Temporadas. "free" libera todas as lições desde o início (o aluno entra no ponto em que está no livro).
+const SEASONS={1:{t:'Temporada 1 · Xangai',tab:'Do zero',d:'Cada episódio é uma situação real. Você aprende o que precisa para acompanhar a história.'},
+ 2:{t:'Temporada 2 · O relógio de Pequim',tab:'HSK 2',free:true,d:'Um relógio esquecido leva Ana até Pequim. São 15 episódios, na mesma ordem das 15 lições do livro HSK Standard Course 2. Todos estão abertos: comece pela lição em que você está.'}};
+STORIES.forEach(s=>{s.season=s.season||1});
+const inSeason=n=>STORIES.filter(s=>s.season===n);
+const ORD={};Object.keys(SEASONS).forEach(n=>ORD[n]=inSeason(+n).flatMap(s=>s.lessons.map(l=>l.id)));
+const HSKW=[...new Set(ORD[2].flatMap(id=>LES[id].vocab))];
+const grams=l=>[].concat(l.gram);
+const epL=s=>(s.season===2?'HSK 2 · ':'')+'Ep. '+s.n;
 
 /* ================= ESTADO ================= */
 const KEY='mth-state-v1';
-const fresh=()=>({v:1,name:'',goal:20,xp:0,days:{},done:{},saved:[],srs:{},set:{py:true,tr:false},upd:0});
+const fresh=()=>({v:1,name:'',goal:20,xp:0,days:{},done:{},saved:[],srs:{},set:{py:true,tr:false},track:2,last:{},exams:[],upd:0});
 let S=fresh();
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(fresh(),JSON.parse(r))}catch(e){}
 let dbRef=null,dbReady=false,dbT=0;
@@ -512,11 +827,12 @@ const today=()=>fmt(new Date());
 const addDays=(ds,n)=>{const[y,m,d]=ds.split('-').map(Number);return fmt(new Date(y,m-1,d+n))};
 function streak(){let d=today(),c=0;if(!S.days[d])d=addDays(d,-1);while(S.days[d]){c++;d=addDays(d,-1)}return c}
 function addXp(n){S.xp+=n;const t=today();S.days[t]=(S.days[t]||0)+n}
-const LEVELS=[[0,'Iniciante','HSK 1'],[120,'Básico','HSK 1–2'],[300,'Elementar','HSK 2'],[600,'Intermediário','HSK 3']];
-function level(){let i=0;LEVELS.forEach((l,k)=>{if(S.xp>=l[0])i=k});const nx=LEVELS[i+1];return{n:i+1,name:LEVELS[i][1],hsk:LEVELS[i][2],from:LEVELS[i][0],to:nx?nx[0]:null}}
+const LEVELS=[[0,'Iniciante'],[120,'Básico'],[300,'Elementar'],[600,'Intermediário'],[1200,'Avançado']];
+function level(){let i=0;LEVELS.forEach((l,k)=>{if(S.xp>=l[0])i=k});const nx=LEVELS[i+1];return{n:i+1,name:LEVELS[i][1],from:LEVELS[i][0],to:nx?nx[0]:null}}
 const isDone=id=>!!S.done[id];
-const unlocked=id=>{const i=ORDER.indexOf(id);return i===0||isDone(ORDER[i-1])};
-const nextLesson=()=>ORDER.find(id=>!isDone(id));
+const unlocked=id=>{const n=LES[id].story.season,i=ORD[n].indexOf(id);return SEASONS[n].free||i===0||isDone(ORD[n][i-1])};
+// Próxima lição: a primeira pendente a partir da última aberta; se não houver, a primeira pendente da temporada.
+const nextLesson=(n=S.track)=>{const o=ORD[n],i=Math.max(0,o.indexOf(S.last[n]));return o.slice(i).find(id=>!isDone(id))||o.find(id=>!isDone(id))};
 const learned=()=>[...new Set(ORDER.filter(isDone).flatMap(id=>LES[id].vocab))];
 const due=()=>Object.keys(S.srs).filter(w=>S.srs[w].d<=today());
 const isSaved=w=>S.saved.some(x=>x.w===w);
@@ -564,7 +880,68 @@ async function say(s,slow){const t=H(s);const rate=slow?0.6:0.85;
   toast('Áudio indisponível neste navegador')}
 
 /* ================= ILUSTRAÇÕES (originais) ================= */
+// Cenas do HSK 2: composições montadas com peças reutilizáveis
+const SV={
+ r:(x,y,w,h,f,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${e}/>`,
+ c:(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`,
+ p:(d,f,e='')=>`<path d="${d}" fill="${f}" ${e}/>`,
+ l:(d,s,w=2,e='')=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${e}/>`,
+ t:(x,y,s,f,z=16,e='')=>`<text x="${x}" y="${y}" font-family="Noto Sans SC,sans-serif" font-size="${z}" font-weight="700" text-anchor="middle" fill="${f}" ${e}>${s}</text>`,
+ // pessoa: x central, y dos pés, cor da roupa, cor do cabelo, escala
+ h:(x,y,f,k='#3a2a22',s=1,arm='')=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-8" y="-20" width="6.5" height="20" rx="2" fill="#26252b"/><rect x="1.5" y="-20" width="6.5" height="20" rx="2" fill="#26252b"/><rect x="-11" y="-48" width="22" height="32" rx="8" fill="${f}"/>${arm}<circle cx="0" cy="-58" r="10" fill="#f2c6a0"/><path d="M-10.500 -57q-1-13 10.500-13t10.500 13q-4-6-10.500-6t-10.500 6z" fill="${k}"/></g>`,
+ w:(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-7" y="-34" width="14" height="68" rx="3" fill="#6b3f22"/><circle r="17" fill="#d9a441"/><circle r="13" fill="#fffaf0"/><path d="M0 0V-9M0 0l6 4" stroke="#1b1a1f" stroke-width="2" stroke-linecap="round"/><circle r="1.800" fill="#d8362a"/></g>`,
+ snow:n=>Array.from({length:n},(_,i)=>`<circle cx="${(i*67)%320}" cy="${(i*41)%170}" r="${1.5+i%3*.6}" fill="#fff" opacity=".9"/>`).join('')
+};
+const SCENES2={
+h1:()=>{const{r,c,p,l,t,h}=SV;return r(0,0,320,180,'#ffd9a0')+c(258,42,20,'#fff3d6')+p('M0 120q80-36 160-10t160-14v84H0z','#e9a45c')
+ +r(104,98,112,24,'#f3ead9')+r(112,74,96,26,'#b3352a')+[120,140,160,180,200].map(x=>r(x-2,74,4,26,'#7d1f18')).join('')+p('M96 76q64-14 128 0l-22-16h-84z','#22577a')+r(128,50,64,12,'#b3352a')+p('M116 52q44-10 88 0l-18-14h-52z','#22577a')+p('M134 39q26-6 52 0L160 14z','#2d6f9a')+c(160,14,4,'#f2b134')
+ +r(88,120,144,8,'#e2d5bf')+r(76,128,168,8,'#d3c3a8')+r(0,136,320,44,'#c98246')
+ +[[30,1],[288,1]].map(([x])=>r(x-3,96,6,42,'#6b4326')+c(x,84,24,'#e0762e')+c(x-12,94,14,'#c95a22')+c(x+13,92,14,'#f09a3e')).join('')+h(140,172,'#d8362a')+h(172,172,'#1d6fd1','#1b1a1f',1.06)+t(56,30,'北京','#8a3a12',18)},
+h2:()=>{const{r,c,p,l,h}=SV;return r(0,0,320,180,'#bfe6ef')+c(62,58,24,'#ffcf5c')+p('M0 96q60-34 130-10t190-18v112H0z','#8fcf9b')+p('M0 118q100-26 320-4v66H0z','#4fa56a')+p('M-10 180Q120 122 330 134v18Q170 146 90 180z','#e8c08c')
+ +[[250,1],[292,.8],[18,.9]].map(([x,s])=>`<g transform="translate(${x} 118) scale(${s})"><rect x="-4" y="-30" width="8" height="34" fill="#6b4326"/><circle cy="-46" r="24" fill="#2f8250"/><circle cx="12" cy="-36" r="14" fill="#3b9560"/></g>`).join('')
+ +h(142,166,'#d8362a','#3a2a22',1.05,'<path d="M-10-40l-9 8 8 7M10-40l10 6 5-9" stroke="#f2c6a0" stroke-width="4.500" fill="none" stroke-linecap="round"/>')+h(196,156,'#6b4bb0','#3d3d42',.95,'<path d="M-10-40l-9 8 8 7M10-40l10 6 5-9" stroke="#f2c6a0" stroke-width="4.500" fill="none" stroke-linecap="round"/>')},
+h3:()=>{const{r,c,p,l,t}=SV;return r(0,0,320,180,'#f7d9c4')+r(0,132,320,48,'#a8683f')+r(0,130,320,4,'#8d5431')+r(196,18,84,72,'#8fcde8')+l('M238 18v72M196 54h84','#fff',4)+`<rect x="196" y="18" width="84" height="72" fill="none" stroke="#fff" stroke-width="6"/>`
+ +r(36,86,74,62,'#d8362a','rx="8"')+l('M58 86v-14h30v14','#8f2017',5)+r(46,96,5,42,'#8f2017')+r(95,96,5,42,'#8f2017')+r(118,100,58,48,'#f48fb1','rx="8"')+l('M136 100v-10h22v10','#c2557d',4)+r(128,108,4,32,'#c2557d')+r(162,108,4,32,'#c2557d')
+ +r(190,112,66,38,'#d9a066')+p('M190 112l10-12h66l-10 12z','#c48a50')+p('M256 112l10-12v38l-10 12z','#a8713d')+t(222,138,'新家','#6b3f1a',18)
+ +p('M268 150q-2-26 14-28q18 0 16 28z','#4a4038')+c(282,116,11,'#4a4038')+p('M272 110l1-12 8 6zM292 110l0-12-8 6z','#4a4038')+c(278,115,2.2,'#ffd34d')+c(286,115,2.2,'#ffd34d')+l('M298 146q14-6 8-20','#4a4038',5)},
+h4:()=>{const{r,c,p,l,t,w}=SV;return r(0,0,320,180,'#5b2a5e')+c(110,70,72,'#ffb347','opacity=".28"')+l('M0 14q80 34 160 8t160-6','#f2b134',2)+[24,72,122,176,226,280].map((x,i)=>p(`M${x} ${22+(i%3)*3}h20l-10 18z`,['#d8362a','#3ccab3','#ffbf2f','#f48fb1'][i%4])).join('')
+ +r(0,136,320,44,'#3a1840')+r(0,134,320,5,'#7a3f7d')+r(58,96,104,40,'#fff3e2','rx="6"')+r(72,72,76,26,'#ffd9e2','rx="5"')+p('M58 104q9 12 17 0t17 0 17 0 17 0 17 0 19 0v-4q0-4-4-4H62q-4 0-4 4z','#d8362a')+[86,110,134].map(x=>r(x-2,54,4,18,'#3ccab3')+p(`M${x} 40q6 8 0 13q-6-5 0-13z`,'#ffcf5c')).join('')
+ +w(236,96,1.05)+t(110,128,'生日快乐','#8f2017',15)},
+h5:()=>{const{r,c,p,l,t}=SV;return r(0,0,320,180,'#e9f1ec')+r(0,138,320,42,'#c9a47c')+l('M28 30h150M36 30v108M170 30v108','#5a5f63',5)+[[66,'#d8362a'],[104,'#f2b134'],[142,'#22577a']].map(([x,f])=>l(`M${x} 30v8`,'#5a5f63',2)+p(`M${x-10} 40h20l12 12-7 10-5-4v44h-20v-44l-5 4-7-10z`,f)).join('')
+ +r(200,108,110,8,'#8a5a34')+r(210,116,6,30,'#6b4326')+r(294,116,6,30,'#6b4326')+p('M216 76h36l-4 32h-28z','#fff','stroke="#d5cfc6"')+p('M218 82h32l-1 6h-30z','#5b2d0d')+l('M252 84q14 2 0 16','#d5cfc6',4)+l('M228 68q-5-8 0-16M240 68q-5-8 0-16','#a8a3ac',2.500)
+ +`<g transform="rotate(6 282 86)">`+r(264,62,36,46,'#fff','stroke="#cfd8d6"')+t(282,80,'考试','#d8362a',13)+l('M270 88h24M270 95h24M270 102h14','#a8a3ac',2)+'</g>'},
+h6:()=>{const{r,c,p,l,t}=SV;return r(0,0,320,180,'#2f5d50')+r(0,140,320,40,'#7b4a2c')+c(110,30,46,'#ffd98a','opacity=".3"')+p('M88 34q22-24 44 0z','#f2b134')+l('M110 0v18','#1d3b33',3)
+ +l('M88 78q-6-9 0-18M110 74q-6-9 0-18M132 78q-6-9 0-18','#fff',3,'opacity=".6"')+p('M54 92h112q-6 48-56 48t-56-48z','#f6f1ea')+r(54,90,112,6,'#d8362a','rx="3"')+l('M64 90q8-10 16 0t16 0 16 0 16 0 16 0 12 0','#ffd66e',5)+p('M84 86l16-8 8 10z','#8a4a2a')+p('M116 88l14-10 10 10z','#9c5632')+l('M136 88l44-44M144 90l44-42','#c98b52',3.500)
+ +c(222,128,20,'none','stroke="#8fd3ff" stroke-width="4"')+c(284,128,20,'none','stroke="#8fd3ff" stroke-width="4"')+l('M222 128l18-34h30l14 34M240 94l12 34h-30M252 128l18-34M270 94l-4-12h10M234 90h14','#ffd34d',4)+t(256,60,'羊肉面','#ffd98a',18)},
+h7:()=>{const{r,c,p,l,t}=SV;return r(0,0,320,180,'#a9d8f2')+c(50,34,14,'#fff')+c(68,30,18,'#fff')+c(88,36,13,'#fff')+[[14,70,34,60],[52,54,26,76],[228,62,30,70],[264,46,28,86],[294,74,30,56]].map(b=>r(...b,'#7fb4d2')).join('')
+ +`<g transform="translate(212 34) rotate(-14)">`+p('M-52 0q6-9 20-9h70q18 2 22 9-8 7-22 7h-70q-14 0-20-7z','#fff')+p('M-4 2l-22 24h12L20 4z','#d8362a')+p('M-46-4l-10-18h10l14 16z','#d8362a')+[0,12,24,36].map(x=>c(x,-3,2.200,'#22577a')).join('')+'</g>'
+ +r(0,130,320,50,'#4a5058')+[10,80,150,220,290].map(x=>r(x,154,36,4,'#ffd34d')).join('')+r(46,82,148,62,'#d8362a','rx="8"')+[56,86,116,146].map(x=>r(x,92,24,22,'#dff2fb','rx="3"')).join('')+r(174,92,14,46,'#8f2017','rx="2"')+r(46,122,128,5,'#f2b134')+c(80,146,12,'#1b1a1f')+c(80,146,5,'#a8a3ac')+c(160,146,12,'#1b1a1f')+c(160,146,5,'#a8a3ac')
+ +r(268,84,4,56,'#5a5f63')+r(250,74,40,24,'#22577a','rx="4"')+t(270,91,'机场','#fff',14)},
+h8:()=>{const{r,c,p,l,t}=SV;const coat=(x,f,g)=>l(`M${x} 26v10M${x-22} 48q22-14 44 0`,'#8a5a34',3)+p(`M${x-14} 44h28l20 14-6 44-10-2v44h-36v-44l-10 2-6-44z`,f)+l(`M${x} 46v98`,g,2)+[70,88,106].map(y=>c(x+6,y,2.600,g)).join('');return r(0,0,320,180,'#d9b8a0')+r(0,146,320,34,'#8a5a3c')+l('M30 26h170','#5a3826',5)+coat(74,'#fffdf8','#c9bfb2')+coat(152,'#26252b','#77727f')+p('M134 118l34-10 0 16-34 10z','#ffbf2f')+t(151,126,'800','#5a3b00',12,'transform="rotate(-14 151 122)"')
+ +r(214,46,88,100,'#efe0d2','rx="44"')+`<rect x="214" y="46" width="88" height="100" rx="44" fill="none" stroke="#b07447" stroke-width="5"/>`+SV.h(258,142,'#0d7666','#1b1a1f',1)+t(284,40,'？','#8f2017',30)},
+h9:()=>{const{r,c,p,l,t,h}=SV;return r(0,0,320,180,'#1f4f46')+r(0,150,320,30,'#8a5a34')+`<g transform="rotate(-5 110 88)">`+r(58,18,104,132,'#fffdf8','rx="3"')+t(110,42,'汉语考试','#1b1a1f',16)+[58,76,94,112,130].map((y,i)=>r(70,y-6,9,9,'none','stroke="#6d6a73" stroke-width="1.500"')+l(`M88 ${y}h${[56,48,60,40,52][i]}`,'#c9c4bd',3)+(i<3?l(i===1?`M70 ${y-6}l9 9m0-9l-9 9`:`M70 ${y-2}l4 5 7-10`,i===1?'#d8362a':'#0d7666',2.500):'')).join('')+'</g>'
+ +`<g transform="rotate(38 188 110)">`+r(182,58,12,80,'#ffbf2f')+r(182,50,12,10,'#f48fb1')+p('M182 138h12l-6 15z','#f2c6a0')+p('M186 148h4l-2 5z','#1b1a1f')+'</g>'
+ +c(258,60,40,'#ffd98a','opacity=".22"')+h(244,152,'#d8362a','#3a2a22',1.05,'<path d="M-9-42l-14-14M9-42l14-14" stroke="#f2c6a0" stroke-width="4.500" stroke-linecap="round"/>')+h(286,152,'#8a2fb8','#1b1a1f',1.05,'<path d="M-9-42l-14-10M9-42l12 12" stroke="#f2c6a0" stroke-width="4.500" stroke-linecap="round"/>')+l('M218 46v-18l12-4v18M296 40v-16','#ffd34d',3)+c(214,46,4,'#ffd34d')+c(226,42,4,'#ffd34d')+c(292,40,4,'#ffd34d')},
+h10:()=>{const{r,c,p,l,t}=SV;return r(0,0,320,180,'#ffe3b3')+r(0,112,320,68,'#b9774a')+r(0,110,320,5,'#d8955f')+`<g transform="rotate(-8 122 92)">`+r(92,30,60,112,'#1b1a1f','rx="10"')+r(97,38,50,96,'#123b3a','rx="4"')+c(122,64,13,'#3ccab3')+t(122,70,'林','#062a24',15)+t(122,94,'北京来电','#fff',10)+c(110,116,8,'#d8362a')+c(134,116,8,'#3ccab3')+'</g>'+l('M78 50q-10 12-6 26M66 44q-14 18-8 40M172 34q12 8 14 22','#d8362a',3)
+ +p('M196 104h92q-4 44-46 44t-46-44z','#2f8250')+p('M202 104h80q-5 36-40 36t-40-36z','#e4f5dc')+p('M206 104h72q-5 31-36 31t-36-31z','#e8402f')+[[222,113],[238,120],[254,113],[246,128],[230,127],[264,118]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="2" ry="3.200" fill="#1b1a1f"/>`).join('')
+ +`<ellipse cx="42" cy="146" rx="30" ry="9" fill="#fff"/><ellipse cx="36" cy="138" rx="11" ry="8" fill="#f4dcc2"/><ellipse cx="54" cy="140" rx="11" ry="8" fill="#f7e6d2"/>`},
+h11:()=>{const{r,c,p,l,t,h}=SV;return r(0,0,320,180,'#6d3b2e')+[20,60,100,140,180,220,260,300].map(x=>r(x,0,2,180,'#7d4736')).join('')+r(56,18,184,132,'#d9a441')+r(66,28,164,112,'#f7e7c8')+r(66,104,164,36,'#c9a47c')+p('M66 104q40-30 80-10t84-14v24z','#a8b98a')
+ +h(96,136,'#5a5f2a','#8f979e',1)+h(128,136,'#d8362a','#3a2a22',.95)+h(166,136,'#1d6fd1','#1b1a1f',1.12)+h(188,136,'#ffbf2f','#1b1a1f',.55)+h(210,136,'#a8327d','#1b1a1f',1)+c(107,112,3.500,'#d9a441')
+ +t(278,60,'比','#f7e7c8',34)+l('M264 104V80M264 80l-5 7M264 80l5 7M292 104V88M292 88l-5 7M292 88l5 7','#ffbf2f',3.500)},
+h12:()=>{const{r,c,p,l,t,h,snow}=SV;return r(0,0,320,180,'#5c7fa8')+r(0,140,320,40,'#eef4fa')+r(70,84,180,58,'#b3352a')+[84,114,144,174,204,234].map(x=>r(x,100,6,42,'#7d1f18')).join('')+r(148,110,24,32,'#4a100d')+p('M54 88q106-20 212 0l-26-24H80z','#d9a441')+p('M62 84q98-18 196 0l-18-20H80z','#f6fbff')+r(108,46,104,18,'#b3352a')+p('M92 50q68-14 136 0l-24-22h-88z','#d9a441')+p('M100 46q60-12 120 0l-16-18h-88z','#f6fbff')
+ +h(110,172,'#d8362a','#3a2a22',1,'<rect x="-11" y="-50" width="22" height="7" rx="3" fill="#ffbf2f"/>')+h(206,172,'#a8327d','#1b1a1f',1,'<rect x="-11" y="-50" width="22" height="7" rx="3" fill="#fff"/>')+r(258,104,50,22,'#1b1a1f','rx="5"')+t(283,120,'零下5度','#8fd3ff',12)+snow(44)},
+h13:()=>{const{r,c,p,l,t,h}=SV;return r(0,0,320,180,'#7a2f2a')+r(0,146,320,34,'#4a1a17')+r(110,22,92,126,'#ffe7a8')+r(110,22,92,126,'none','stroke="#d9a441" stroke-width="6"')+h(160,146,'#1d6fd1','#1b1a1f',1.25,'<path d="M9-42l14-8" stroke="#f2c6a0" stroke-width="4.500" stroke-linecap="round"/><path d="M24-60l-3 18" stroke="#ffbf2f" stroke-width="3.500" stroke-linecap="round"/>')
+ +p('M202 22l44 14v126l-44-14z','#9c5632')+l('M210 34l28 9v40l-28-8zM210 88l28 9v44l-28-9z','#6b3f22',2.500)+c(238,98,3.500,'#f2b134')+p('M110 148h92l30 32H70z','#ffe7a8','opacity=".35"')+r(34,56,48,30,'#d9a441','rx="4"')+t(58,77,'1408','#4a1a17',16)+t(284,60,'宾馆','#f2b134',18)+h(54,176,'#d8362a','#3a2a22',1)},
+h14:()=>{const{r,c,p,l,t,w}=SV;return r(0,0,320,180,'#8fd0f0')+c(276,34,16,'#fff3b0')+p('M0 96l60-46 54 34 60-52 70 48 76-34v134H0z','#7aa38a')+p('M0 130l80-36 80 26 90-40 70 26v74H0z','#4f7d5f')
+ +p('M-4 156L70 116l64 18 70-42 60 14 60-30v16l-58 32-62-14-68 44-66-18-74 38z','#d8c09a')+[[4,150],[22,141],[40,131],[58,121],[84,119],[104,125],[122,130],[146,125],[164,114],[182,103],[222,96],[242,101],[262,105],[284,93],[304,83]].map(([x,y])=>r(x,y-6,9,9,'#c4a878')).join('')+r(56,92,30,34,'#c4a878')+r(52,88,38,7,'#a88a5c')+r(66,102,10,12,'#5a4326')+r(196,64,32,36,'#c4a878')+r(192,60,40,7,'#a88a5c')+r(207,75,10,12,'#5a4326')
+ +c(130,52,38,'#fff','opacity=".55"')+w(130,52,.95)},
+h15:()=>{const{r,c,p,l,t}=SV;const fw=(x,y,n,f)=>Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return l(`M${(x+Math.cos(a)*n*.35).toFixed(1)} ${(y+Math.sin(a)*n*.35).toFixed(1)}L${(x+Math.cos(a)*n).toFixed(1)} ${(y+Math.sin(a)*n).toFixed(1)}`,f,2.500)}).join('');return r(0,0,320,180,'#1d1b3f')+fw(66,46,28,'#ffbf2f')+fw(246,40,32,'#ff7a5c')+fw(168,28,18,'#3ccab3')
+ +[[0,88,26,60],[30,74,22,74],[232,80,28,68],[264,64,20,84],[288,90,34,58]].map(b=>r(...b,'#2e2b5c')).join('')+r(148,64,6,84,'#3b3775')+c(151,78,10,'#3b3775')+c(151,104,7,'#3b3775')+r(0,146,320,34,'#12112a')+r(0,156,320,3,'#6d6a9a')
+ +p('M30 152v-34q0-10 10-10h186q34 6 52 44z','#f6f1ea')+p('M30 134h236l12 18H30z','#d8362a')+[44,76,108,140,172].map(x=>r(x,114,22,14,'#ffd98a','rx="3"')).join('')+p('M206 114h24q12 4 20 14h-44z','#22577a')
+ +[108,196].map(x=>l(`M${x} 0v14`,'#f2b134',2)+`<ellipse cx="${x}" cy="28" rx="17" ry="14" fill="#e8402f"/>`+t(x,34,x===108?'新':'年','#ffd98a',15)+l(`M${x} 42v10`,'#f2b134',3)).join('')}
+};
 function scene(k){
+ if(SCENES2[k])return`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">${SCENES2[k]()}</svg>`;
  const z='font-family="Noto Sans SC,sans-serif"';
  if(k==='s1')return`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8f6b"/><stop offset="1" stop-color="#ffd59e"/></linearGradient><radialGradient id="g1l"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".7"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></radialGradient></defs>
  <rect width="320" height="180" fill="#1d5a52"/><rect x="34" y="16" width="252" height="112" rx="4" fill="url(#g1)"/>
@@ -644,35 +1021,39 @@ window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 function greet(){const h=new Date().getHours();return h<12?['早上好！','Bom dia']:h<18?['下午好！','Boa tarde']:['晚上好！','Boa noite']}
 function vHome(){
  const [zh,pt]=greet();const nx=nextLesson();const l=nx?LES[nx]:null;
- const doneN=ORDER.filter(isDone).length,pct=Math.round(doneN/ORDER.length*100);
+ const od=ORD[S.track],doneN=od.filter(isDone).length,pct=Math.round(doneN/od.length*100);
+ const all=inSeason(S.track),at=l?all.indexOf(l.story):0,from=Math.max(0,Math.min(at-1,all.length-6)),shown=all.length>8?all.slice(from,from+6):all;
  const g=S.days[today()]||0,gp=Math.min(100,Math.round(g/S.goal*100));
  const d=due().length;
  return `<section class="hero band"><div class="wrap">
   <div><div class="hi zh">${zh}</div><p>${pt}, ${esc(S.name||'aluno')}! Vamos continuar sua jornada.</p>
-   <div class="cont">${l?`<small>Episódio ${l.story.n} · Lição ${l.n} · ${esc(l.story.t)}</small><b>${esc(l.t)} <span class="zh" style="opacity:.8;font-weight:500">${l.zh}</span></b>
-    <button class="cta" data-start="${l.id}">${doneN?'Continuar':'Começar'} ${IC.play}</button>`:`<small>Temporada 1 concluída</small><b>Você terminou todos os episódios disponíveis!</b><a class="cta" href="#praticar">Praticar</a>`}</div>
+   ${seasonTabs()}<div class="cont">${l?`<small>${S.track===2?'HSK 2 · ':''}Episódio ${l.story.n} · Lição ${l.n} · ${esc(l.story.t)}</small><b>${esc(l.t)} <span class="zh" style="opacity:.8;font-weight:500">${l.zh}</span></b>
+    <button class="cta" data-start="${l.id}">${doneN?'Continuar':'Começar'} ${IC.play}</button>`:`<small>${SEASONS[S.track].t}: concluída</small><b>Você terminou todos os episódios disponíveis!</b><a class="cta" href="#praticar">Praticar</a>`}</div>
    <div class="stats"><div class="stat"><b>${pct}%</b><span>da jornada</span></div><div class="stat"><b>${streak()}</b><span>dias seguidos</span></div><div class="stat"><b>${g}/${S.goal}</b><span>XP hoje</span><div class="meter" style="margin-top:6px"><i style="width:${gp}%"></i></div></div></div>
   </div>
   <div class="art">${scene(l?l.story.id:'s3')}</div>
  </div></section>
  <section class="band"><div class="wrap home2">
-  <div><h2 class="sec">Sua jornada</h2><div class="jr">${STORIES.map(s=>{const st=storyState(s);return`<div><span class="dot ${st==='ok'?'ok':st==='now'?'now':''}">${st==='ok'?IC.chk:st==='lock'?IC.lock:s.n}</span><span><b>${esc(s.t)}</b><span>${esc(s.d)}</span></span><em class="${st}">${st==='ok'?'Concluído':st==='now'?'Em andamento':s.soon?'Em breve':'Bloqueado'}</em></div>`}).join('')}</div></div>
+  <div><h2 class="sec">Sua jornada</h2><div class="jr">${shown.map(s=>{const st=storyState(s);return`<div><span class="dot ${st==='ok'?'ok':st==='now'?'now':''}">${st==='ok'?IC.chk:st==='lock'?IC.lock:s.n}</span><span><b>${esc(s.t)}</b><span>${esc(s.d)}</span></span><em class="${st}">${st==='ok'?'Concluído':st==='now'?(s.lessons.some(x=>isDone(x.id))?'Em andamento':'A seguir'):st==='open'?'Disponível':s.soon?'Em breve':'Bloqueado'}</em></div>`}).join('')}</div>${shown.length<all.length?`<a class="cta ghost" style="margin-top:14px" href="#trilha">Ver os ${all.length} episódios</a>`:''}</div>
   <div style="display:grid;gap:14px;align-content:start">
    <div class="card"><div class="row"><h3 style="margin-right:auto">Revisão do dia</h3><span class="tag ${d?'red':''}">${d} ${d===1?'palavra':'palavras'}</span></div><p>${learned().length?'As palavras voltam no momento certo, sempre com a frase onde você as aprendeu.':'Conclua sua primeira lição para liberar a revisão.'}</p>${learned().length?`<a class="cta jade" style="margin-top:12px" href="#praticar">Revisar</a>`:''}</div>
+   ${S.track===2?`<div class="card"><div class="row"><h3 style="margin-right:auto">Simulado HSK 2</h3>${S.exams.length?`<span class="tag jade">Último: ${S.exams[S.exams.length-1].p}%</span>`:''}</div><p>20 questões de escuta, leitura e escrita. No fim, você vê quais episódios revisar.</p><button class="cta red" style="margin-top:12px" data-prac="exam">Fazer simulado</button></div>`:''}
    <div class="card"><div class="row"><h3 style="margin-right:auto">Biblioteca de cenas</h3><span class="tag">Em breve</span></div><p>Na próxima fase: cenas com legendas em chinês, pinyin opcional e tradução, em três modos (Inspirado em, Análise de cena e Mídia real).</p></div>
   </div>
  </div></section>`;
 }
-function storyState(s){if(s.soon)return'lock';const ids=s.lessons.map(l=>l.id);if(ids.every(isDone))return'ok';if(unlocked(ids[0]))return'now';return'lock'}
+function seasonTabs(){return `<div class="seas" role="group" aria-label="Trilha">${Object.entries(SEASONS).map(([n,x])=>`<button data-track="${n}" aria-pressed="${S.track===+n}">${x.tab}</button>`).join('')}</div>`}
+function storyState(s){if(s.soon)return'lock';const ids=s.lessons.map(l=>l.id);if(ids.every(isDone))return'ok';if(SEASONS[s.season].free)return ids.some(isDone)||ids.includes(nextLesson(s.season))?'now':'open';if(unlocked(ids[0]))return'now';return'lock'}
 
 /* ---------- Trilha ---------- */
 function vPath(){
- return `<section class="band"><div class="wrap"><h2 class="sec" style="font-size:32px">Temporada 1 · Xangai</h2><p class="sub">Cada episódio é uma situação real. Você aprende o que precisa para acompanhar a história.</p>
- <div class="stories">${STORIES.map(s=>{const st=storyState(s);const words=new Set(s.lessons.flatMap(l=>l.vocab)).size,acts=s.lessons.reduce((a,l)=>a+l.und.length+l.ex.length+l.speak.length+3,0);
- return `<article class="story ${st==='lock'?'lock':''}"><div class="art">${scene(s.id)}</div><div class="hd"><div class="ep">Episódio ${s.n} · ${s.lvl}</div><h3>${esc(s.t)}</h3><div class="zt">${s.zh}</div>
- <p class="meta">${esc(s.d)}${s.soon?' · Em breve':` · ${words} palavras · ${s.lessons.length} estruturas · ${acts} atividades`}</p></div>
+ return `<section class="band"><div class="wrap">${seasonTabs()}<h2 class="sec" style="font-size:32px">${SEASONS[S.track].t}</h2><p class="sub">${SEASONS[S.track].d}</p>
+ ${S.track===2?`<div class="eps" role="group" aria-label="Ir para o episódio">${inSeason(2).map(s=>`<button data-jump="${s.id}" class="${storyState(s)}" aria-label="Episódio ${s.n}: ${esc(s.t)}">${s.n}</button>`).join('')}</div>`:''}
+ <div class="stories">${inSeason(S.track).map(s=>{const st=storyState(s);const words=new Set(s.lessons.flatMap(l=>l.vocab)).size,acts=s.lessons.reduce((a,l)=>a+l.und.length+l.ex.length+l.speak.length+3,0);
+ return `<article id="ep-${s.id}" class="story ${st==='lock'?'lock':''}"><div class="art">${scene(s.id)}</div><div class="hd"><div class="ep">Episódio ${s.n} · ${s.lvl}</div><h3>${esc(s.t)}</h3><div class="zt">${s.zh}</div>
+ ${s.season===2?`<p class="meta"><b style="color:var(--ink)">Gramática:</b> <span class="zh">${s.lessons.flatMap(l=>grams(l).map(g=>esc(g.t))).join(' · ')}</span></p>`:''}<p class="meta">${esc(s.d)}${s.soon?' · Em breve':` · ${words} palavras · ${s.lessons.reduce((a,l)=>a+grams(l).length,0)} estruturas · ${acts} atividades`}</p></div>
  <div class="lessons">${s.soon?`<div class="les" style="cursor:default"><span class="dot">${IC.lock}</span><span><b>Novo episódio em produção</b><span>Conclua os episódios anteriores enquanto isso.</span></span></div>`:s.lessons.map(l=>{const d=isDone(l.id),u=unlocked(l.id);
-  return `<button class="les" ${u?`data-start="${l.id}"`:'disabled'}><span class="dot ${d?'ok':u?'now':''}">${d?IC.chk:u?l.n:IC.lock}</span><span><b>${esc(l.t)}</b><span class="zh">${l.zh}</span><span>${d?(S.done[l.id].perfect?'Concluída sem erros':'Concluída · toque para refazer'):u?'Assista · Compreenda · Descubra · Pratique · Fale · Revise':'Conclua a lição anterior'}</span></span>${u?`<span class="go">${IC.arr}</span>`:''}</button>`}).join('')}</div></article>`}).join('')}</div>
+  return `<button class="les" ${u?`data-start="${l.id}"`:'disabled'}><span class="dot ${d?'ok':u&&(s.season===1||l.id===nextLesson(s.season))?'now':''}">${d?IC.chk:u?l.n:IC.lock}</span><span><b>${esc(l.t)}</b><span class="zh">${l.zh}</span><span>${d?(S.done[l.id].perfect?'Concluída sem erros':'Concluída · toque para refazer'):u?'Assista · Compreenda · Descubra · Pratique · Fale · Revise':'Conclua a lição anterior'}</span></span>${u?`<span class="go">${IC.arr}</span>`:''}</button>`}).join('')}</div></article>`}).join('')}</div>
  </div></section>`;
 }
 
@@ -684,6 +1065,7 @@ function vPractice(){
   ['ord','Montar frases','4 frases dos episódios concluídos','Reconstrua a frase em chinês a partir da tradução.','说']];
  return `<section class="band"><div class="wrap"><h2 class="sec" style="font-size:32px">Praticar</h2><p class="sub">Tudo aqui sai das cenas que você já viu, então cada frase tem contexto.</p>
  ${has?'':`<div class="card" style="margin-bottom:14px"><h3>Comece pela primeira lição</h3><p>Os treinos usam palavras e frases das lições concluídas.</p><button class="cta red" style="margin-top:12px" data-start="${nextLesson()}">Ir para a lição</button></div>`}
+ <div class="card exam"><div style="flex:1 1 320px"><h3>Simulado HSK 2</h3><p>20 questões: 7 de escuta, 8 de leitura e 5 de escrita. As respostas só aparecem no fim, com os episódios que vale revisar. Para passar, acerte 60%.</p>${S.exams.length?`<p class="note">Suas últimas notas: ${S.exams.slice(-5).map(x=>x.p+'%').join(' · ')}</p>`:''}</div><button class="cta red" data-prac="exam">Fazer simulado</button></div>
  <div class="grid2">${items.map(i=>`<div class="card"><div class="row"><span class="medal" style="margin:0;width:52px;height:52px;background:var(--jadebg);color:var(--jade)">${i[4]}</span><span><h3>${i[1]}</h3><span class="note">${i[2]}</span></span></div><p>${i[3]}</p><button class="cta jade w" style="margin-top:12px" data-prac="${i[0]}" ${has?'':'disabled'}>Começar</button></div>`).join('')}</div>
  </div></section>`;
 }
@@ -691,13 +1073,17 @@ function vPractice(){
 /* ---------- Vocabulário ---------- */
 function vVocab(){
  return `<section class="band"><div class="wrap"><h2 class="sec" style="font-size:32px">Meu vocabulário</h2><p class="sub">Toque em qualquer palavra de um diálogo para salvá-la. Ela fica ligada à frase e à lição onde apareceu.</p>
- <div class="tabs"><button data-vt="saved" aria-pressed="${vocabTab==='saved'}">Salvas (${S.saved.length})</button><button data-vt="learned" aria-pressed="${vocabTab==='learned'}">Aprendidas (${learned().length})</button></div>
+ <div class="tabs"><button data-vt="saved" aria-pressed="${vocabTab==='saved'}">Salvas (${S.saved.length})</button><button data-vt="learned" aria-pressed="${vocabTab==='learned'}">Aprendidas (${learned().length})</button><button data-vt="hsk2" aria-pressed="${vocabTab==='hsk2'}">Lista HSK 2</button></div>
  <input id="vq" type="search" placeholder="Buscar por caractere, pinyin ou significado" aria-label="Buscar palavra" style="margin-bottom:14px">
  <div class="vlist" id="vlist">${vocabList()}</div></div></section>`;
 }
 function vocabList(){
  const q=vocabQ.trim().toLowerCase();const strip=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
  const m=w=>!q||w.includes(q)||strip(wpy(w)).includes(strip(q))||mean(w).toLowerCase().includes(q);
+ if(vocabTab==='hsk2'){const L2=new Set(ORD[2].filter(isDone).flatMap(id=>LES[id].vocab));
+  const g=inSeason(2).map(s=>({s,ws:[...new Set(s.lessons.flatMap(l=>l.vocab.map(w=>w+'|'+l.id)))].map(x=>x.split('|')).filter(([w])=>m(w))})).filter(x=>x.ws.length);
+  return `<div style="grid-column:1/-1"><div class="note" style="font-size:15px">${L2.size} de ${HSKW.length} palavras e expressões estudadas</div><div class="meter" style="margin:6px 0 18px"><i style="width:${Math.round(L2.size/HSKW.length*100)}%"></i></div>
+  ${g.length?g.map(({s,ws})=>`<h3 class="wh">Episódio ${s.n} <span>${esc(s.t)}</span></h3><div class="wl">${ws.map(([w,lid])=>`<button data-w="${esc(w)}" data-lid="${lid}" class="${isDone(lid)?'ok':''}"><span class="hz zh">${colHz(w)}</span><span><span class="py">${colPy(w)}</span><span class="wm">${esc(mean(w))}</span></span>${isDone(lid)?IC.chk:''}</button>`).join('')}</div>`).join(''):'<div class="empty"><p>Nenhuma palavra encontrada.</p></div>'}</div>`}
  let list;
  if(vocabTab==='saved')list=S.saved.slice().reverse().filter(x=>m(x.w)).map(x=>({w:x.w,lid:x.lid,li:x.li,s:1}));
  else list=learned().filter(m).map(w=>{const lid=ORDER.find(id=>LES[id].vocab.includes(w));return{w,lid,li:findCtx(lid,w)}});
@@ -705,7 +1091,7 @@ function vocabList(){
  return list.map(x=>{const l=LES[x.lid],ln=l.lines[x.li],r=S.srs[x.w];
   return `<div class="vi"><div class="top"><div class="hz zh">${colHz(x.w)}</div><div style="flex:1"><div class="py">${colPy(x.w)}</div><b>${esc(mean(x.w))}</b></div>
   <button class="sp" data-say="${esc(x.w)}" aria-label="Ouvir">${IC.spk}</button>${x.s?`<button class="sp" style="color:var(--mute)" data-unsave="${esc(x.w)}" aria-label="Remover">${IC.trash}</button>`:''}</div>
-  <div class="src">Ep. ${l.story.n} · ${esc(l.story.t)} › Lição ${l.n}: ${esc(l.t)}${r?` · revisão ${r.d<=today()?'hoje':'em '+r.d.split('-').reverse().slice(0,2).join('/')}`:''}</div>
+  <div class="src">${epL(l.story)} · ${esc(l.story.t)} › Lição ${l.n}: ${esc(l.t)}${r?` · revisão ${r.d<=today()?'hoje':'em '+r.d.split('-').reverse().slice(0,2).join('/')}`:''}</div>
   <div class="sen"><div class="row" style="gap:8px"><span class="who">${ln[0]}</span><button class="sp" style="width:34px;height:34px" data-say="${esc(ln[1])}" aria-label="Ouvir frase">${IC.spk}</button></div><div class="hz zh">${hzLine(ln[1],x.w)}</div><div class="py">${linePy(ln[1])}</div><div class="tr">${esc(ln[2])}</div></div>
   <button class="cta ghost" style="margin-top:10px;min-height:40px;font-size:14px" data-start="${x.lid}">Rever a cena</button></div>`}).join('');
 }
@@ -713,13 +1099,14 @@ function vocabList(){
 /* ---------- Perfil ---------- */
 const ACH=[['初','Primeira cena','Conclua sua primeira lição',()=>ORDER.some(isDone)],['集','Fim do episódio','Conclua um episódio inteiro',()=>STORIES.some(s=>s.lessons.length&&s.lessons.every(l=>isDone(l.id)))],
  ['稳','Sem tropeços','Termine uma lição sem errar',()=>Object.values(S.done).some(d=>d.perfect)],['词','Colecionador','Salve 5 palavras com contexto',()=>S.saved.length>=5],
- ['三','Três dias seguidos','Mantenha 3 dias de sequência',()=>streak()>=3],['百','100 XP','Acumule 100 pontos de experiência',()=>S.xp>=100],['全','Temporada completa','Conclua todos os episódios',()=>ORDER.every(isDone)]];
+ ['三','Três dias seguidos','Mantenha 3 dias de sequência',()=>streak()>=3],['百','100 XP','Acumule 100 pontos de experiência',()=>S.xp>=100],['全','Temporada 1 completa','Conclua os episódios de Xangai',()=>ORD[1].every(isDone)],
+ ['京','HSK 2 completo','Conclua os 15 episódios do HSK 2',()=>ORD[2].every(isDone)],['考','Aprovado','Acerte 60% em um simulado HSK 2',()=>S.exams.some(x=>x.p>=60)]];
 function vProfile(){
  const lv=level(),p=lv.to?Math.round((S.xp-lv.from)/(lv.to-lv.from)*100):100;
  return `<section class="band"><div class="wrap">
- <div class="ph"><div class="avatar">${esc((S.name||'?').trim().charAt(0).toUpperCase())}</div><div style="flex:1"><h2 style="font-size:30px">${esc(S.name||'Aluno')}</h2><div class="note" style="font-size:15px">Nível ${lv.n} · ${lv.name} · inspirado no ${lv.hsk.replace(' ','&nbsp;')}</div>
- <div class="meter" style="margin-top:8px"><i style="width:${p}%"></i></div><div class="note">${lv.to?`${S.xp} / ${lv.to} XP para o próximo nível`:'Nível máximo desta temporada'}</div></div></div>
- <div class="kp"><div><b>${S.xp}</b><span>XP total</span></div><div><b>${streak()}</b><span>dias seguidos</span></div><div><b>${ORDER.filter(isDone).length}/${ORDER.length}</b><span>lições</span></div><div><b>${learned().length}</b><span>palavras aprendidas</span></div><div><b>${S.saved.length}</b><span>palavras salvas</span></div></div>
+ <div class="ph"><div class="avatar">${esc((S.name||'?').trim().charAt(0).toUpperCase())}</div><div style="flex:1"><h2 style="font-size:30px">${esc(S.name||'Aluno')}</h2><div class="note" style="font-size:15px">Nível ${lv.n} · ${lv.name}</div>
+ <div class="meter" style="margin-top:8px"><i style="width:${p}%"></i></div><div class="note">${lv.to?`${S.xp} / ${lv.to} XP para o próximo nível`:'Nível máximo'}</div></div></div>
+ <div class="kp"><div><b>${S.xp}</b><span>XP total</span></div><div><b>${streak()}</b><span>dias seguidos</span></div><div><b>${ORDER.filter(isDone).length}/${ORDER.length}</b><span>lições</span></div><div><b>${ORD[2].filter(isDone).length}/${ORD[2].length}</b><span>lições do HSK 2</span></div><div><b>${learned().length}</b><span>palavras aprendidas</span></div><div><b>${S.saved.length}</b><span>palavras salvas</span></div></div>
  </div></section>
  <section class="band" style="padding-top:0"><div class="wrap"><h2 class="sec">Conquistas</h2><div class="ach">${ACH.map(a=>`<div class="${a[3]()?'on':''}"><div class="medal">${a[0]}</div><b>${a[1]}</b><span>${a[2]}</span></div>`).join('')}</div></div></section>
  <section class="band" style="padding-top:0"><div class="wrap"><h2 class="sec">Preferências</h2><div class="card set">
@@ -733,17 +1120,18 @@ function vProfile(){
 }
 
 /* ---------- Cadastro ---------- */
-let onbGoal=20,onbPy=true;
+let onbGoal=20,onbPy=true,onbTr=1;
 function showOnb(){const o=$('#onb');o.classList.add('on');o.innerHTML=`<div class="wrap"><div class="row"><span class="seal" style="background:#fff;color:var(--red)">故</span><b>Mandarim em Histórias</b></div>
  <h1>Aprenda mandarim pelas histórias que você acompanha.</h1><p style="font-size:17px;margin:0">Nada de listas soltas: cada palavra nasce de uma cena, um personagem e uma situação.</p>
  <div class="art" style="margin-top:18px">${scene('s1')}</div>
  <form class="box" id="onbF"><div><label for="oname"><b>Como você quer ser chamado?</b></label><input id="oname" required maxlength="30" placeholder="Seu nome" style="margin-top:6px"></div>
+ <div><b>Por onde você quer começar?</b><div class="goal" style="margin-top:6px;grid-template-columns:repeat(2,minmax(0,1fr))">${[[1,'Do zero','Primeiras palavras'],[2,'HSK 2','Já sei o básico']].map(g=>`<button type="button" data-ot="${g[0]}" aria-pressed="${onbTr===g[0]}">${g[1]}<span>${g[2]}</span></button>`).join('')}</div></div>
  <div><b>Meta diária</b><div class="goal" style="margin-top:6px">${[[10,'Leve'],[20,'Regular'],[30,'Intensa']].map(g=>`<button type="button" data-og="${g[0]}" aria-pressed="${onbGoal===g[0]}">${g[1]}<span>${g[0]} XP por dia</span></button>`).join('')}</div></div>
  <div class="sw" style="border:0"><span><b>Mostrar pinyin</b><br><span class="note">Você pode mudar depois no perfil</span></span><button type="button" id="opy" aria-pressed="${onbPy}" aria-label="Mostrar pinyin"></button></div>
- <button class="cta red w" type="submit">Começar o Episódio 1</button></form></div>`;
+ <button class="cta red w" type="submit">Começar</button></form></div>`;
  setTimeout(()=>{const i=$('#oname');i&&i.focus()},50);
 }
-document.addEventListener('submit',e=>{if(e.target.id==='onbF'){e.preventDefault();const n=$('#oname').value.trim();if(!n)return;S.name=n;S.goal=onbGoal;S.set.py=onbPy;save();$('#onb').classList.remove('on');render();startLesson(ORDER[0])}});
+document.addEventListener('submit',e=>{if(e.target.id==='onbF'){e.preventDefault();const n=$('#oname').value.trim();if(!n)return;S.name=n;S.goal=onbGoal;S.set.py=onbPy;S.track=onbTr;save();$('#onb').classList.remove('on');render();startLesson(ORD[S.track][0])}});
 
 /* ================= FOLHA DE PALAVRA ================= */
 let sheetCtx=null;
@@ -771,12 +1159,21 @@ function remItems(cur){
  return pool.slice(0,3);
 }
 function startLesson(lid){
- if(!lid||!unlocked(lid))return;const l=LES[lid];const st=[{t:'watch'}];
+ if(!lid||!unlocked(lid))return;const l=LES[lid];S.track=l.story.season;S.last[S.track]=lid;save();const st=[{t:'watch'}];
  l.und.forEach(q=>st.push({t:'und',...q}));st.push({t:'disc'});l.ex.forEach(e=>st.push({t:'ex',...e}));
  l.speak.forEach(i=>st.push({t:'speak',li:i}));remItems(lid).forEach(w=>st.push({t:'rem',w}));
  L={kind:'lesson',lid,steps:st,i:0,hearts:5,miss:0,ok:0,base:st.length};openL();
 }
+// Simulado: sorteia questões de todos os episódios do HSK 2, nas três habilidades da prova.
+function startExam(){
+ const ls=ORD[2].map(id=>LES[id]),of=k=>shuffle(ls.flatMap(l=>l.ex.filter(e=>e.k===k).map(e=>({...e,t:'ex',src:l.id}))));
+ const J=of('judge');
+ const st=[...of('listen').slice(0,4),...J.slice(0,3).map(x=>({...x,aud:1}))].map(x=>({...x,sec:'Escuta'}))
+  .concat([...of('fill').slice(0,4),...J.slice(3,7)].map(x=>({...x,sec:'Leitura'})),of('order').slice(0,5).map(x=>({...x,sec:'Escrita'})));
+ L={kind:'exam',steps:st,i:0,hearts:Infinity,miss:0,ok:0,base:st.length,res:[]};openL();
+}
 function startPractice(k){
+ if(k==='exam')return startExam();
  const lw=learned();if(!lw.length)return;let st=[];
  const lines=shuffle(ORDER.filter(isDone).flatMap(id=>LES[id].lines.map((x,i)=>({lid:id,i,x}))));
  if(k==='rev'){let ws=due();if(!ws.length)ws=shuffle(lw);ws=shuffle(ws).slice(0,8);ws.forEach((w,i)=>st.push(i%2?{t:'rem',w,rev:1}:{t:'rem',w}))}
@@ -794,6 +1191,8 @@ function drawStep(){
  $('#lhearts').innerHTML=L.kind==='lesson'?IC.heart+L.hearts:'';
  const les=L.lid?LES[L.lid]:null;
  let stg='';if(L.kind==='lesson'){const cur=stageOf(s.t);stg=`<div class="stages">${STAGES.map((n,i)=>`<span class="${i===cur?'on':i<cur?'ok':''}">${n}</span>`).join('')}</div>`}
+ if(L.kind==='exam')stg=`<div class="stages">${['Escuta','Leitura','Escrita'].map(n=>`<span class="${n===s.sec?'on':L.steps.findIndex(x=>x.sec===n)<L.i?'ok':''}">${n}</span>`).join('')}<span>${L.i+1} de ${L.steps.length}</span></div>`;
+ const hzQ=L.kind==='exam'?x=>H(x):x=>hzLine(x);
  const togs=`<div class="tog"><button data-tog="py" aria-pressed="${S.set.py}">拼音 Pinyin</button><button data-tog="tr" aria-pressed="${S.set.tr}">PT Tradução</button></div>`;
  let h='',foot='check';
  if(s.t==='watch'){foot='next';
@@ -805,10 +1204,14 @@ function drawStep(){
  else if(s.t==='disc'){foot='next';
   h=`<p class="ask">Descubra o vocabulário</p><p class="hint">As cores mostram os tons: <span class="t1">1º alto</span> · <span class="t2">2º subindo</span> · <span class="t3">3º desce e sobe</span> · <span class="t4">4º descendo</span> · <span class="t5">neutro</span></p>
   <div class="vgrid">${les.vocab.map(w=>`<div class="vc"><div class="hz zh">${colHz(w)}</div><div class="py">${colPy(w)}</div><div class="m">${esc(mean(w))}</div><div class="row"><button class="sp" data-say="${esc(w)}" aria-label="Ouvir ${esc(w)}">${IC.spk}</button><button class="star" data-star="${esc(w)}" aria-pressed="${isSaved(w)}" aria-label="Salvar ${esc(w)}">${IC.star}</button></div></div>`).join('')}</div>
-  <div class="gram"><h3>${les.gram.t}</h3><p>${esc(les.gram.b)}</p>${les.gram.ex.map(e=>`<div class="ex"><div class="row" style="gap:8px"><span class="hz zh" style="font-size:22px">${hzLine(e[0])}</span><button class="sp" style="width:34px;height:34px" data-say="${esc(e[0])}" aria-label="Ouvir">${IC.spk}</button></div><div class="py">${linePy(e[0])}</div><div>${esc(e[1])}</div></div>`).join('')}</div>`}
+  ${grams(les).map(g=>`<div class="gram"><h3>${esc(g.t)}</h3><p>${esc(g.b)}</p>${g.ex.map(e=>`<div class="ex"><div class="row" style="gap:8px"><span class="hz zh" style="font-size:22px">${hzLine(e[0])}</span><button class="sp" style="width:34px;height:34px" data-say="${esc(e[0])}" aria-label="Ouvir">${IC.spk}</button></div><div class="py">${linePy(e[0])}</div><div>${esc(e[1])}</div></div>`).join('')}</div>`).join('')}${les.cult?`<div class="ctx"><b>Cultura: ${esc(les.cult.t)}</b><br>${esc(les.cult.b)}</div>`:''}`}
  else if(s.t==='ex'){
   if(s.k==='choose'){h=`<p class="ask">${esc(s.p)}</p>${s.q?`<div class="qline"><span class="hz zh">${hzLine(s.q)}</span>${S.set.py?`<div class="py">${linePy(s.q)}</div>`:''}</div>`:''}${optsHtml(s,x=>`<span class="hz zh">${H(x)}</span>${S.set.py?`<div class="py">${linePy(x)}</div>`:''}`)}`}
-  if(s.k==='listen'){h=`<p class="ask">O que você ouviu?</p><p class="hint">Toque para ouvir de novo. A tartaruga fala mais devagar.</p><div class="row" style="justify-content:center;margin:10px 0 18px"><button class="sp big" data-say="${esc(s.s)}" aria-label="Ouvir">${IC.spk}</button><button class="sp" data-say="${esc(s.s)}" data-slow="1" aria-label="Ouvir devagar" style="width:56px;height:56px">${IC.slow}</button></div>${optsHtml(s,x=>esc(x))}`;setTimeout(()=>say(s.s),250)}
+  if(s.k==='fill'){h=`<p class="ask">Complete a frase</p><div class="qline"><span class="hz zh">${hzQ(s.s)}</span>${S.set.py?`<div class="py">${linePy(s.s)}</div>`:''}${L.kind==='exam'?'':`<div class="tr">${esc(s.p)}</div>`}</div>${optsHtml(s,x=>`<span class="hz zh">${H(x)}</span>${S.set.py?`<div class="py">${wpy(x)}</div>`:''}`)}`}
+  if(s.k==='judge'){s._o=s._o||[{x:'对',m:'Verdadeiro',ok:s.a},{x:'错',m:'Falso',ok:!s.a}];const line=x=>`<span class="hz zh">${hzQ(x)}</span>${S.set.py?`<div class="py">${linePy(x)}</div>`:''}`;
+   h=`<p class="ask">${s.aud?'Ouça e julgue a frase':'Leia e julgue a frase'}</p><p class="hint">A frase com estrela combina com o texto?</p>${s.aud?`<div class="row" style="justify-content:center;margin:10px 0 18px"><button class="sp big" data-say="${esc(s.s)}" aria-label="Ouvir">${IC.spk}</button><button class="sp" data-say="${esc(s.s)}" data-slow="1" aria-label="Ouvir devagar" style="width:56px;height:56px">${IC.slow}</button></div>`:`<div class="qline">${line(s.s)}</div>`}<div class="qline star1"><span aria-hidden="true">★</span><div>${line(s.q)}</div></div>
+   <div class="opts two">${s._o.map((o,i)=>`<button class="opt" data-opt="${i}" aria-pressed="false"><span class="hz zh">${o.x}</span> ${o.m}</button>`).join('')}</div>`;if(s.aud)setTimeout(()=>L&&L.steps[L.i]===s&&say(s.s),250)}
+  if(s.k==='listen'){h=`<p class="ask">O que você ouviu?</p><p class="hint">Toque para ouvir de novo. A tartaruga fala mais devagar.</p><div class="row" style="justify-content:center;margin:10px 0 18px"><button class="sp big" data-say="${esc(s.s)}" aria-label="Ouvir">${IC.spk}</button><button class="sp" data-say="${esc(s.s)}" data-slow="1" aria-label="Ouvir devagar" style="width:56px;height:56px">${IC.slow}</button></div>${optsHtml(s,x=>esc(x))}`;setTimeout(()=>L&&L.steps[L.i]===s&&say(s.s),250)}
   if(s.k==='order'){const tk=s.a.split(' ').filter(w=>PUN[w]===undefined);s._b=s._b||shuffle([...tk,...(s.x||[])]);L.pick=[];
    h=`<p class="ask">Monte a frase em chinês</p><div class="qline" style="font-size:19px;font-weight:700">${esc(s.p)}</div><div class="ans" id="ans"></div><div class="bank">${s._b.map((w,i)=>`<button class="tile" data-tile="${i}">${w}</button>`).join('')}</div>`}
   if(s.k==='match'){foot='none';s._l=s._l||shuffle(s.w);s._r=s._r||shuffle(s.w);L.mm={l:null,n:0};
@@ -843,9 +1246,10 @@ function setFoot(mode,res){const f=$('#lfoot');f.className='';
 }
 function check(){
  const s=L.steps[L.i];let ok=false,correct='';
- if(s.t==='und'||(s.t==='ex'&&(s.k==='choose'||s.k==='listen'))){const o=s._o[L.sel];ok=o.ok;const c=s._o.find(x=>x.ok).x;correct=s.t==='ex'&&s.k==='choose'?`${esc(H(c))} <span class="py">${linePy(c)}</span>`:esc(c);
+ if(s.t==='und'||(s.t==='ex'&&s.k!=='order')){const o=s._o[L.sel];ok=o.ok;const c=s._o.find(x=>x.ok).x;const zh=s.k==='choose'?c:s.k==='fill'?s.s.replace('＿',c):'';correct=s.k==='judge'?(s.a?'对 (verdadeiro)':'错 (falso)'):zh?`${esc(H(zh))} <span class="py">${linePy(zh)}</span>`:esc(c);
   document.querySelectorAll('[data-opt]').forEach((b,i)=>{if(s._o[i].ok)b.classList.add('good');else if(i===L.sel)b.classList.add('bad')})}
  if(s.t==='ex'&&s.k==='order'){const want=s.a.split(' ').filter(w=>PUN[w]===undefined).join('');ok=L.pick.map(i=>s._b[i]).join('')===want;correct=`${esc(H(s.a))} <span class="py">${linePy(s.a)}</span>`}
+ if(L.kind==='exam'){L.res.push({s,ok,correct});L[ok?'ok':'miss']++;next();return}
  if(s.t==='rem'){ok=s._o[L.sel]===s.w;correct=s.rev?`${s.w} (${wpy(s.w)})`:`${s.w} = ${esc(mean(s.w))}`;
   document.querySelectorAll('[data-opt]').forEach((b,i)=>{if(s._o[i]===s.w)b.classList.add('good');else if(i===L.sel)b.classList.add('bad')});
   const r=S.srs[s.w]||{b:0,d:today()};if(ok){r.b=Math.min(5,r.b+1);r.d=addDays(today(),[1,1,2,4,8,16][r.b])}else{r.b=1;r.d=today()}S.srs[s.w]=r;save()}
@@ -853,7 +1257,8 @@ function check(){
  if(ok){L.ok++;if(L.kind==='prac'){addXp(2);save()}}else{L.miss++;
   if(L.kind==='lesson'){L.hearts--;$('#lhearts').innerHTML=IC.heart+L.hearts}
   if(s.t!=='rem'){const c={...s};delete c._o;delete c._b;L.steps.push(c)}}
- const extra=ok&&s.t==='ex'&&s.k==='listen'?`<span class="zh">${H(s.s)}</span> · ${linePy(s.s)}`:'';
+ const full=s.k==='listen'?s.s:s.k==='fill'?s.s.replace('＿',s.o[0]):'';
+ const extra=ok&&full?`<span class="zh">${H(full)}</span> · ${linePy(full)}`:'';
  setFoot('res',{ok,correct,extra});
 }
 function next(){if(L.kind==='lesson'&&L.hearts<=0)return fail();L.i++;if(L.i>=L.steps.length)return finish();drawStep()}
@@ -864,11 +1269,17 @@ function finish(){
  if(L.kind==='lesson'){const first=!isDone(L.lid),perfect=L.miss===0;xp=first?15+(perfect?5:0):5;addXp(xp);
   const prev=S.done[L.lid];S.done[L.lid]={at:today(),perfect:perfect||!!(prev&&prev.perfect)};
   LES[L.lid].vocab.forEach(w=>{if(!S.srs[w])S.srs[w]={b:1,d:addDays(today(),1)}});save();
-  const les=LES[L.lid],nx=nextLesson();
+  const les=LES[L.lid],nx=nextLesson(les.story.season);
   html=`<div class="big">${perfect?'完美':'很好'}</div><h2>${perfect?'Lição perfeita!':'Lição concluída!'}</h2><p class="hint">${esc(les.story.t)} · ${esc(les.t)}</p>
   <div class="stats"><div class="stat"><b>+${xp}</b><span>XP</span></div><div class="stat"><b>${les.vocab.length}</b><span>palavras</span></div><div class="stat"><b>${L.ok}/${L.ok+L.miss}</b><span>acertos</span></div></div>
   ${nx&&nx!==L.lid?`<p>Próxima cena: <b>${esc(LES[nx].t)}</b></p>`:''}`;
   L.nx=nx&&nx!==L.lid?nx:null}
+ else if(L.kind==='exam'){const p=Math.round(L.ok/L.steps.length*100);xp=L.ok;addXp(xp);S.exams.push({at:today(),p});S.exams=S.exams.slice(-20);save();
+  const bad=L.res.filter(x=>!x.ok),eps=[...new Set(bad.map(x=>x.s.src))].sort((a,b)=>ORDER.indexOf(a)-ORDER.indexOf(b));
+  html=`<div class="big">${p>=60?'通过':'加油'}</div><h2>${p>=60?'Aprovado!':'Ainda não foi desta vez'}</h2><p class="hint">${L.ok} de ${L.steps.length} certas (${p}%). A nota para passar é 60%.</p>
+  <div class="stats">${['Escuta','Leitura','Escrita'].map(n=>{const r=L.res.filter(x=>x.s.sec===n);return`<div class="stat"><b>${r.filter(x=>x.ok).length}/${r.length}</b><span>${n}</span></div>`}).join('')}</div>
+  ${bad.length?`<div class="fix"><h3>Vale revisar</h3><div class="lessons" style="padding:0">${eps.map(id=>`<button class="les" data-start="${id}"><span class="dot">${LES[id].story.n}</span><span><b>${esc(LES[id].t)}</b><span class="zh">${grams(LES[id]).map(g=>esc(g.t)).join(' · ')}</span></span><span class="go">${IC.arr}</span></button>`).join('')}</div>
+  <h3>Suas respostas erradas</h3>${bad.map(({s,correct})=>`<div class="ctx"><span class="note">${s.sec}</span>${s.k==='order'?`<div>${esc(s.p)}</div>`:`<div class="hz zh" style="font-size:20px">${H(s.s)}</div>`}${s.k==='judge'?`<div class="zh">★ ${H(s.q)}</div>`:''}<div><b>Certo:</b> <span class="zh">${correct}</span></div></div>`).join('')}</div>`:''}`}
  else{save();html=`<div class="big">练习</div><h2>Treino concluído!</h2><div class="stats"><div class="stat"><b>+${L.ok*2}</b><span>XP</span></div><div class="stat"><b>${L.ok}</b><span>acertos</span></div><div class="stat"><b>${L.miss}</b><span>erros</span></div></div>`}
  $('#lprog').style.width='100%';$('#lbody').innerHTML=`<div class="wrap done">${html}</div>`;
  $('#lfoot').className='';$('#lfoot').innerHTML=`<div class="wrap">${L.nx?`<button class="cta ghost" id="fquit">Voltar</button><button class="cta red" id="fgo">Próxima lição</button>`:`<button class="cta red" id="fquit">Continuar</button>`}</div>`;
@@ -881,7 +1292,7 @@ document.addEventListener('click',e=>{
  if(d.start){e.preventDefault();startLesson(d.start);return}
  if(d.prac){startPractice(d.prac);return}
  if(d.say!==undefined){say(d.say,!!d.slow);return}
- if(d.w){const li=t.closest('[data-li]');openWord(d.w,L&&L.lid?{lid:L.lid,li:li?+li.dataset.li:null}:null);return}
+ if(d.w){const li=t.closest('[data-li]');openWord(d.w,d.lid?{lid:d.lid,li:null}:L&&L.lid?{lid:L.lid,li:li?+li.dataset.li:null}:null);return}
  if(t.classList.contains('tr')&&t.classList.contains('hid')){t.textContent=t.dataset.tr;t.classList.remove('hid');return}
  if(d.star){toggleSave(d.star,L&&L.lid?{lid:L.lid,li:findCtx(L.lid,d.star)}:null);return}
  if(d.unsave){S.saved=S.saved.filter(x=>x.w!==d.unsave);save();render();return}
@@ -889,6 +1300,9 @@ document.addEventListener('click',e=>{
  if(d.goal){S.goal=+d.goal;save();render();return}
  if(d.set){S.set[d.set]=!S.set[d.set];save();render();return}
  if(d.og){onbGoal=+d.og;document.querySelectorAll('[data-og]').forEach(b=>b.setAttribute('aria-pressed',b===t));return}
+ if(d.ot){onbTr=+d.ot;document.querySelectorAll('[data-ot]').forEach(b=>b.setAttribute('aria-pressed',b===t));return}
+ if(d.track){S.track=+d.track;save();render();return}
+ if(d.jump){const el=$('#ep-'+d.jump);el&&el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});return}
  if(t.id==='opy'){onbPy=!onbPy;t.setAttribute('aria-pressed',onbPy);return}
  if(t.id==='reset1'){$('#reset2').classList.add('on');return}
  if(t.id==='reset4'){$('#reset2').classList.remove('on');return}
@@ -898,7 +1312,7 @@ document.addEventListener('click',e=>{
  if(d.tog){S.set[d.tog]=!S.set[d.tog];save();drawStep();return}
  if(t.id==='playAll'){(async()=>{const les=LES[L.lid];for(const x of les.lines){if(!L||L.steps[L.i].t!=='watch')break;const el=document.querySelector(`[data-li="${les.lines.indexOf(x)}"]`);el&&el.closest('.bub').style.setProperty('outline','3px solid var(--gold)');await say(x[1]);el&&el.closest('.bub').style.removeProperty('outline')}})();return}
  if(d.opt!==undefined&&!L.checked){L.sel=+d.opt;document.querySelectorAll('[data-opt]').forEach(b=>b.setAttribute('aria-pressed',b===t));$('#fcheck').disabled=false;
-  if(s.t==='ex'&&s.k==='choose'){const o=s._o[L.sel];say(o.x)}return}
+  if(s.t==='ex'&&(s.k==='choose'||s.k==='fill')&&L.kind!=='exam'){const o=s._o[L.sel];say(o.x)}return}
  if(d.tile!==undefined&&!L.checked){const i=+d.tile;L.pick.push(i);t.disabled=true;drawAns();say(s._b[i]);return}
  if(d.pick!==undefined&&!L.checked){const i=+d.pick;L.pick=L.pick.filter(x=>x!==i);document.querySelector(`[data-tile="${i}"]`).disabled=false;drawAns();return}
  if(d.ml){document.querySelectorAll('[data-ml]').forEach(b=>b.setAttribute('aria-pressed',b===t));L.mm.l=d.ml;say(d.ml);return}

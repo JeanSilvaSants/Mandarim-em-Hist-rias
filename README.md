@@ -16,12 +16,21 @@ Aprenda mandarim simplificado (简体中文) através de histórias originais, c
   - Uma noite no hotel (em breve)
 - Ciclo de cada lição: Assista → Compreenda → Descubra → Pratique → Fale → Revise.
 - Diálogos em caracteres simplificados, pinyin opcional e tradução em português, com cores por tom.
-- Exercícios: escolha, montar frases, ligar pares e escuta. Cada lição dá 5 corações.
+- Exercícios: escolha, montar frases, ligar pares, escuta, lacuna e verdadeiro ou falso. Cada lição dá 5 corações.
 - Vocabulário salvo que guarda a frase e a lição de origem.
 - Praticar: revisão com repetição espaçada, treino de escuta e treino de montar frases.
 - Perfil com nível, estatísticas, conquistas e preferências.
 
 Todos os diálogos, personagens e ilustrações são originais.
+
+## HSK 2: Temporada 2 · O relógio de Pequim
+
+- 15 episódios com 2 lições cada, na mesma ordem das 15 lições do livro *HSK Standard Course 2*. O livro é a referência de vocabulário e gramática; diálogos, exercícios e desenhos são originais.
+- Todas as lições ficam abertas, para o aluno entrar no ponto em que está no livro.
+- 181 palavras e expressões, com lista própria em Vocabulário › Lista HSK 2.
+- Dois tipos novos de exercício: completar a lacuna e julgar 对 / 错.
+- Simulado com 20 questões (7 de escuta, 8 de leitura, 5 de escrita), correção no fim e indicação do que revisar. É um treino no estilo da prova, não uma cópia do formato oficial.
+- O livro segue o HSK 2.0 (300 palavras acumuladas). O HSK 3.0, aplicado desde dezembro de 2026, pede 500 palavras no nível 2.
 
 ## Como rodar
 
@@ -39,6 +48,9 @@ O conteúdo fica separado da interface, no topo do script em `index.html`:
 
 - `G`: glossário (palavra → pinyin por sílaba, significado).
 - `STORIES`: episódios → lições, cada uma com `lines`, `vocab`, `gram`, `und`, `ex` e `speak`.
+- `HSK2`: episódios da Temporada 2, no mesmo formato. Os atalhos `xC`, `xO`, `xF`, `xJ` e `xL` criam os exercícios, sempre com a resposta certa em primeiro lugar. `gram` aceita um item ou uma lista, e `cult` é uma nota cultural opcional.
+- `SEASONS`: temporadas; `free: true` deixa todas as lições abertas.
+- Nas frases, cada palavra separada por espaço precisa existir em `G`.
 - Cada história tem um campo `mode` (`inspired`, `breakdown` ou `real`), já preparado para a futura biblioteca de cenas.
 
 ## Próximas fases
