@@ -30,7 +30,14 @@ Todos os diálogos, personagens e ilustrações são originais.
 - 181 palavras e expressões, com lista própria em Vocabulário › Lista HSK 2.
 - Dois tipos novos de exercício: completar a lacuna e julgar 对 / 错.
 - Simulado com 20 questões (7 de escuta, 8 de leitura, 5 de escrita), correção no fim e indicação do que revisar. É um treino no estilo da prova, não uma cópia do formato oficial.
-- O livro segue o HSK 2.0 (300 palavras acumuladas). O HSK 3.0, aplicado desde dezembro de 2026, pede 500 palavras no nível 2.
+- O livro segue o HSK 2.0 (300 palavras acumuladas).
+
+## HSK 2 novo: Temporada 3 · Ano Novo em família
+
+- O HSK 3.0, aplicado desde dezembro de 2026, pede 500 palavras no nível 2 (300 do nível 1 e 200 novas).
+- 9 episódios com 2 lições cada trazem as 194 palavras da lista oficial que ainda faltavam.
+- Vocabulário › Lista HSK 2 mostra a lista oficial completa, com a lição em que cada palavra aparece.
+- `HSK30` guarda a lista do programa de 2025, conferida em dois pacotes npm independentes (`@leonsilicon/hsk3.1` e `hsk3.1-syllabus`).
 
 ## Como rodar
 
